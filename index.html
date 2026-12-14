@@ -866,6 +866,10 @@ body.landing-mode .shell{padding-top:0}
 }
 
 /* ---------- Encadré « Comment payer ? » ---------- */
+.ld-pay{max-width:34rem;margin:1.6rem auto 0;color:var(--ink)}
+.ld-pay .pay-box{margin-top:0}
+.ld-pay-wa{text-align:center;margin:.8rem 0 0;font-size:.95rem;opacity:.9}
+.ld-pay-wa a{font-weight:800;white-space:nowrap;color:inherit}
 .pay-box{margin-top:1.1rem;background:linear-gradient(160deg,#FFF8EC,#FFFFFF);border:1.5px solid #F6D9A6;border-radius:20px;padding:1rem 1.05rem;box-shadow:0 10px 24px -18px rgba(150,95,0,.6)}
 .pay-t{display:block;font-family:var(--font-d);font-size:1.08rem;color:var(--ink)}
 .pay-p{font-size:.88rem;color:var(--ink-2);margin:.4rem 0 0;line-height:1.45}
@@ -1654,9 +1658,10 @@ function viewLanding() {
         <h2 class="ld-h2" id="ld-par-t">Pour commencer, trois étapes</h2>
         <ol class="ld-steps">
           <li><div><b>Choisissez la classe</b>Touchez « Entrer » sur l'étape de votre enfant.</div></li>
-          <li><div><b>Recevez le code</b>Envoyez le code du téléphone à Pro Campus par WhatsApp ; vous recevez le code d'activation de la classe.</div></li>
+          <li><div><b>Payez et recevez le code</b>Payez ${PRIX_CLASSE} par Orange Money ou Moov Money, puis envoyez la capture et le code du téléphone à Pro Campus par WhatsApp ; vous recevez le code d'activation de la classe.</div></li>
           <li><div><b>Suivez ses progrès</b>Dans l'espace parents, protégé par votre mot de passe : temps passé, leçons sues, notes.</div></li>
         </ol>
+        <div class="ld-pay">${PAY_BOX(true)}<p class="ld-pay-wa">WhatsApp Pro Campus : <a href="${waLink(0, "Bonjour Pro Campus, je souhaite des informations sur Œil de Parent.")}" target="_blank" rel="noopener">${PC_WA[0].txt}</a> · <a href="${waLink(1, "Bonjour Pro Campus, je souhaite des informations sur Œil de Parent.")}" target="_blank" rel="noopener">${PC_WA[1].txt}</a></p></div>
       </div>
     </section>
     <footer class="ld-end">
@@ -2610,10 +2615,10 @@ const LIC = {}; /* produit -> code vérifié */
 const PC_WA = [{ num: "22657814353", txt: "57 81 43 53" }, { num: "22670815030", txt: "70 81 50 30" }];
 /* Paiement : les mêmes numéros servent au mobile money */
 const PRIX_CLASSE = "5 000 F CFA";
-const PAY_BOX = () => `<div class="pay-box"><b class="pay-t">Comment payer ?</b>
+const PAY_BOX = (accueil) => `<div class="pay-box"><b class="pay-t">Comment payer ?</b>
   <p class="pay-p">Prix : <b>${PRIX_CLASSE}</b> par classe. Envoyez le paiement par mobile money :</p>
   <div class="pay-ops"><div class="pay-op om"><span class="pay-n">Orange Money</span><b>${PC_WA[0].txt}</b></div><div class="pay-op mm"><span class="pay-n">Moov Money</span><b>${PC_WA[1].txt}</b></div></div>
-  <p class="pay-p">Puis envoyez sur WhatsApp la <b>capture du paiement</b> et le <b>code de ce téléphone</b> (bouton ci-dessous). Pro Campus vous renvoie votre code d'activation.</p></div>`;
+  <p class="pay-p">${accueil ? "Puis envoyez sur WhatsApp la <b>capture du paiement</b> et le <b>code du téléphone</b> (il s'affiche quand vous touchez « Entrer » sur la classe de votre enfant). Pro Campus vous renvoie le code d'activation." : "Puis envoyez sur WhatsApp la <b>capture du paiement</b> et le <b>code de ce téléphone</b> (bouton ci-dessous). Pro Campus vous renvoie votre code d'activation."}</p></div>`;
 const waLink = (i, msg) => "https://wa.me/" + PC_WA[i].num + (msg ? "?text=" + encodeURIComponent(msg) : "");
 const prodName = (p) => p === PACK ? "Le pack complet" : (CATALOGUE.find((c) => c.product === p) || { name: "La matière" }).name;
 const anyLicence = () => Object.keys(LIC).length > 0;
