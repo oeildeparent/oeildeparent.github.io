@@ -44,7 +44,7 @@
       });
       if (!removed) return;
       try { save(); } catch (e) {}
-      banner("Votre accès a été suspendu par Pro Campus. Contactez Pro Campus sur WhatsApp pour le rétablir.", "warn", function () { location.hash = "#/"; location.reload(); });
+      banner("Votre accès a été suspendu par Pro Campus. Pour le rétablir, contactez Pro Campus sur WhatsApp : 57 81 43 53 ou 70 81 50 30.", "warn", function () { location.hash = "#/"; location.reload(); });
     });
   }
 

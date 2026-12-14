@@ -2595,6 +2595,9 @@ async function installApp() {
 /* Chaque matière a son code produit (voir matieres/catalogue.js). PCPACK ouvre toutes les matières. */
 const PACK = "PCPACK";
 const LIC = {}; /* produit -> code vérifié */
+/* WhatsApp de Pro Campus : administrateur principal, puis 2e numéro */
+const PC_WA = [{ num: "22657814353", txt: "57 81 43 53" }, { num: "22670815030", txt: "70 81 50 30" }];
+const waLink = (i, msg) => "https://wa.me/" + PC_WA[i].num + (msg ? "?text=" + encodeURIComponent(msg) : "");
 const prodName = (p) => p === PACK ? "Le pack complet" : (CATALOGUE.find((c) => c.product === p) || { name: "La matière" }).name;
 const anyLicence = () => Object.keys(LIC).length > 0;
 /* Un code par classe. CM2 : PCPACK et tous les anciens codes CM2 (Sciences, par matière) ouvrent tout le CM2.
@@ -2661,7 +2664,8 @@ function viewActivate(subjId, canBack = false) {
     <p>${anyLicence() ? `${lvName && !hasLevelLicence(lvWanted) ? `${cap(lvLe(lvWanted))} n'est pas encore activé${lvFull(lvWanted) ? "e" : ""} sur ce téléphone. ` : ""}Chaque classe a son code d'activation, qui ouvre toutes ses matières. Envoyez le code de ce téléphone à Pro Campus en précisant la classe.` : "Toutes les matières de la maternelle au CM2, et le suivi des parents. Chaque classe a son code d'activation, qui ouvre toutes ses matières, pour un téléphone : envoyez le code de ce téléphone à Pro Campus en précisant la classe."}</p>
     ${anyLicence() ? "" : installCard()}
     <div class="device-box"><span class="tiny">Code de ce téléphone</span><b id="dev">${esc(S.device)}</b>
-      <div class="two" style="margin-top:.7rem"><button class="btn btn-soft btn-sm" id="copy-dev">Copier</button><a class="btn btn-ok btn-sm" id="wa" target="_blank" rel="noopener">WhatsApp</a></div></div>
+      <div class="two" style="margin-top:.7rem"><button class="btn btn-soft btn-sm" id="copy-dev">Copier</button><a class="btn btn-ok btn-sm" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>
+      <p class="tiny" style="margin-top:.65rem;text-align:center;line-height:1.5">WhatsApp Pro Campus : <span style="font-weight:700;color:var(--ink);white-space:nowrap">${PC_WA[0].txt}</span><br>ou 2ᵉ numéro : <a id="wa2" target="_blank" rel="noopener" style="font-weight:700;color:var(--indigo);text-decoration:none;white-space:nowrap">${PC_WA[1].txt}</a></p></div>
     <form id="act-form" novalidate>
       <label class="field"><span>Code d'activation reçu</span><textarea id="act-code" rows="3" class="code-input" autocomplete="off" spellcheck="false" placeholder="Collez ici le code envoyé par Pro Campus">${esc(prefill)}</textarea></label>
       <p class="form-err" id="form-err" role="alert" tabindex="-1" hidden></p>
@@ -2670,7 +2674,7 @@ function viewActivate(subjId, canBack = false) {
     <p class="tiny" style="margin-top:1.2rem">Une copie de l'application ne fonctionne pas sur un autre téléphone : chaque téléphone a son propre code.</p>`);
   bindGo(); bindInstall();
   const msg = `Bonjour Pro Campus, je souhaite activer Œil de Parent (toutes les matières ${lvWanted ? lvDu(lvWanted) : "…"}). Code de mon téléphone : ${S.device}`;
-  $("#wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+  $("#wa").href = waLink(0, msg); $("#wa2").href = waLink(1, msg);
   $("#copy-dev").onclick = async () => { try { await navigator.clipboard.writeText(S.device); toast("Code copié"); } catch (e) { toast("Recopiez le code à la main : " + S.device); } };
   $("#act-form").onsubmit = async (e) => {
     e.preventDefault();
@@ -2751,7 +2755,7 @@ function viewForgot() {
       <p class="form-err" id="form-err" role="alert" tabindex="-1" hidden></p>
       <button class="btn btn-primary btn-block" style="margin-top:1.4rem">Changer le mot de passe</button>
     </form>
-    <p class="tiny" style="margin-top:1.2rem">Code secret oublié aussi ? Contactez Pro Campus avec le code de ce téléphone : ${esc(S.device)}.</p>`);
+    <p class="tiny" style="margin-top:1.2rem">Code secret oublié aussi ? Contactez Pro Campus sur WhatsApp, au <a href="${waLink(0, "Bonjour Pro Campus, j'ai oublié mon code secret Œil de Parent. Code de mon téléphone : " + S.device)}" target="_blank" rel="noopener"><b>${PC_WA[0].txt}</b></a> ou au <a href="${waLink(1, "Bonjour Pro Campus, j'ai oublié mon code secret Œil de Parent. Code de mon téléphone : " + S.device)}" target="_blank" rel="noopener"><b>${PC_WA[1].txt}</b></a>, avec le code de ce téléphone : ${esc(S.device)}.</p>`);
   bindEyes();
   $("#fg-back").onclick = viewParentLogin;
   $("#fg-form").onsubmit = async (e) => {
