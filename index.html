@@ -959,7 +959,8 @@ body.landing-mode .shell{padding-top:0}
 .sh-ico{width:18px;height:18px;flex:none}
 .ld-top-r{display:flex;align-items:center;gap:.5rem}
 .ld-share{display:inline-flex;align-items:center;gap:.35rem;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:.5rem .8rem;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
-@media (max-width:420px){.ld-share span{display:none}.ld-share{padding:.5rem}.ld-have{white-space:nowrap;font-size:.8rem;padding:.5rem .75rem}.ld-logo b{white-space:nowrap}}
+.ld-top{flex-wrap:wrap;row-gap:.6rem}.ld-top-r{margin-left:auto}.ld-have{white-space:nowrap}.lh-s{display:none}
+@media (max-width:480px){.ld-top{gap:.5rem}.ld-share span{display:none}.ld-share{padding:0;width:40px;height:40px;justify-content:center}.ld-have{font-size:.8rem;padding:.45rem .8rem}.lh-l{display:none}.lh-s{display:inline}.ld-logo{gap:.45rem;min-width:0}.ld-logo img{width:36px;height:36px}.ld-logo b{font-size:1.05rem;white-space:nowrap}.ld-logo small{font-size:.68rem}}
 .ld-end-share{margin-top:1.4rem}
 .ld-end-wa{margin:1.4rem 0 0;font-weight:700;opacity:.9}
 .share-sheet{position:fixed;inset:0;z-index:95;background:rgba(18,24,64,.55);display:flex;align-items:flex-end;justify-content:center}
@@ -1741,7 +1742,7 @@ function viewLanding() {
       <div class="ld-wrap">
         <div class="ld-top">
           <a class="ld-logo" href="#/bienvenue" aria-label="Œil de Parent by ProCampus"><img src="icon-192.png" alt=""><span><b>Œil de Parent</b><small>by ProCampus</small></span></a>
-          <span class="ld-top-r"><button type="button" class="ld-share" data-share aria-label="Partager l'application">${SHARE_ICO}<span>Partager</span></button><button class="ld-have" data-have>${anyLicence() ? "Ouvrir l'application" : "J'ai déjà un code"}</button></span>
+          <span class="ld-top-r"><button type="button" class="ld-share" data-share aria-label="Partager l'application">${SHARE_ICO}<span>Partager</span></button><button class="ld-have" data-have><span class="lh-l">${anyLicence() ? "Ouvrir l'application" : "J'ai déjà un code"}</span><span class="lh-s">${anyLicence() ? "Ouvrir" : "J'ai un code"}</span></button></span>
         </div>
         <div class="ld-hero-in"><div class="ld-hero-copy">
           <h1 class="ld-h1">Le chemin de l'école, de la petite section au CEP.</h1>
