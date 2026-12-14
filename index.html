@@ -877,6 +877,7 @@ body.landing-mode .shell{padding-top:0}
 .pay-op{border-radius:14px;padding:.6rem .7rem;color:#fff;box-shadow:0 8px 16px -10px rgba(0,0,0,.5)}
 .pay-op .pay-n{display:block;font-size:.78rem;font-weight:700;opacity:.92}
 .pay-op b{display:block;font-size:1.15rem;letter-spacing:.02em;white-space:nowrap}
+.pay-op .pay-h{display:block;font-size:.7rem;font-weight:600;opacity:.95;margin-top:.15rem;line-height:1.2}
 .pay-op.om{background:linear-gradient(135deg,#FF8A1F,#E86100)}
 .pay-op.mm{background:linear-gradient(135deg,#1F6FE0,#0A4AA8)}
 </style>
@@ -2615,9 +2616,10 @@ const LIC = {}; /* produit -> code vérifié */
 const PC_WA = [{ num: "22657814353", txt: "57 81 43 53" }, { num: "22670815030", txt: "70 81 50 30" }];
 /* Paiement : les mêmes numéros servent au mobile money */
 const PRIX_CLASSE = "5 000 F CFA";
+const PAY_TITULAIRE = "Jérôme OUEDRAOGO";
 const PAY_BOX = (accueil) => `<div class="pay-box"><b class="pay-t">Comment payer ?</b>
   <p class="pay-p">Prix : <b>${PRIX_CLASSE}</b> par classe. Envoyez le paiement par mobile money :</p>
-  <div class="pay-ops"><div class="pay-op om"><span class="pay-n">Orange Money</span><b>${PC_WA[0].txt}</b></div><div class="pay-op mm"><span class="pay-n">Moov Money</span><b>${PC_WA[1].txt}</b></div></div>
+  <div class="pay-ops"><div class="pay-op om"><span class="pay-n">Orange Money</span><b>${PC_WA[0].txt}</b><span class="pay-h">au nom de ${PAY_TITULAIRE}</span></div><div class="pay-op mm"><span class="pay-n">Moov Money</span><b>${PC_WA[1].txt}</b><span class="pay-h">au nom de ${PAY_TITULAIRE}</span></div></div>
   <p class="pay-p">${accueil ? "Puis envoyez sur WhatsApp la <b>capture du paiement</b> et le <b>code du téléphone</b> (il s'affiche quand vous touchez « Entrer » sur la classe de votre enfant). Pro Campus vous renvoie le code d'activation." : "Puis envoyez sur WhatsApp la <b>capture du paiement</b> et le <b>code de ce téléphone</b> (bouton ci-dessous). Pro Campus vous renvoie votre code d'activation."}</p></div>`;
 const waLink = (i, msg) => "https://wa.me/" + PC_WA[i].num + (msg ? "?text=" + encodeURIComponent(msg) : "");
 const prodName = (p) => p === PACK ? "Le pack complet" : (CATALOGUE.find((c) => c.product === p) || { name: "La matière" }).name;
