@@ -92,7 +92,6 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const K_KEY = "odp_admin_key", K_DATA = "odp_admin_data", K_OLD = "pc_cm2_registre";
 const APPS = {
   primaire: { name: "Œil de Parent", url: "https://igbcenter-boop.github.io/oeil-de-parent/", repo: "https://github.com/igbcenter-boop/oeil-de-parent" },
-  college: { name: "Œil de Parent Collège", url: "https://igbcenter-boop.github.io/oeil-de-parent-college/", repo: "https://github.com/igbcenter-boop/oeil-de-parent-college" },
 };
 const CLASSES = [
   { id: "ps", name: "Petite section", app: "primaire", product: "PCPS" },
@@ -104,10 +103,6 @@ const CLASSES = [
   { id: "ce2", name: "CE2", app: "primaire", product: "PCCE2" },
   { id: "cm1", name: "CM1", app: "primaire", product: "PCCM1" },
   { id: "cm2", name: "CM2 (CEP)", app: "primaire", product: "PCPACK" },
-  { id: "6e", name: "6e", app: "college", product: "PC6E" },
-  { id: "5e", name: "5e", app: "college", product: "PC5E" },
-  { id: "4e", name: "4e", app: "college", product: "PC4E" },
-  { id: "3e", name: "3e (BEPC)", app: "college", product: "PC3E" },
 ];
 /* anciens codes encore valables (vérification) */
 const OLD_PRODUCTS = { PCCM2: "CM2 (ancien code Sciences)", PCHIST: "CM2", PCGEOG: "CM2", PCGRAM: "CM2", PCCONJ: "CM2", PCORTH: "CM2", PCVOCA: "CM2", PCEXPR: "CM2", PCGEOM: "CM2", PCMETR: "CM2", PCARIT: "CM2", PCECM: "CM2", PCTIC: "CM2" };
@@ -165,7 +160,7 @@ let DATA = load();
 function load() {
   let d; try { d = JSON.parse(localStorage.getItem(K_DATA) || "null"); } catch (e) { d = null; }
   d = d || { sales: [], prices: {}, settings: {}, templates: {} };
-  d.sales = d.sales || []; d.prices = d.prices || {}; d.settings = d.settings || {}; d.templates = d.templates || {};
+  d.sales = d.sales || []; d.prices = d.prices || {}; ["6e", "5e", "4e", "3e"].forEach((k) => delete d.prices[k]); d.settings = d.settings || {}; d.templates = d.templates || {};
   return d;
 }
 function save() { try { localStorage.setItem(K_DATA, JSON.stringify(DATA)); } catch (e) { toast("Impossible d'enregistrer dans ce navigateur."); } }
@@ -247,7 +242,7 @@ function lockScreen() {
     return;
   }
   app.innerHTML = `<div class="lock"><div class="card" style="text-align:center"><img src="icon-192.png" alt="">
-    <h1>Administration</h1><p class="muted">Œil de Parent by ProCampus</p>
+    <h1>Administration</h1><p class="muted">Œil de Parent · préscolaire → CM2</p>
     <input type="password" id="pw" placeholder="Mot de passe administrateur" autocomplete="current-password" style="margin-top:.6rem;text-align:center">
     <div class="row"><button class="btn p" id="go" style="width:100%">Entrer</button></div><div id="m"></div></div>
     <p class="tiny" style="text-align:center"><a href="#" id="forget" style="color:var(--ink3)">Changer d'appareil ou réinitialiser la clé</a></p></div>`;
@@ -264,7 +259,7 @@ const TABS = [["home", "Tableau de bord"], ["new", "Nouveau code"], ["clients", 
 let FIRST_SYNC = true;
 let TAB = "home";
 function mainScreen() {
-  $("#app").innerHTML = `<div class="wrap"><header class="top"><img src="icon-192.png" alt=""><div><h1>Administration</h1><small>Œil de Parent by ProCampus</small></div><span class="sp"></span><button class="sync" id="sync" type="button"></button><button class="lockbtn" id="lock">Verrouiller</button></header>
+  $("#app").innerHTML = `<div class="wrap"><header class="top"><img src="icon-192.png" alt=""><div><h1>Administration</h1><small>Œil de Parent · préscolaire → CM2</small></div><span class="sp"></span><button class="sync" id="sync" type="button"></button><button class="lockbtn" id="lock">Verrouiller</button></header>
     <nav class="tabs" role="tablist">${TABS.map(([id, n]) => `<button role="tab" data-tab="${id}" aria-selected="${id === TAB}">${n}</button>`).join("")}</nav><main id="main"></main></div>`;
   $("#lock").onclick = () => { PRIV = null; lockScreen(); };
   setSync(SYNC.state, SYNC.msg); $("#sync").onclick = () => { if (!SESS) { TAB = "settings"; mainScreen(); } else syncNow().then(() => mainScreen()); };
@@ -295,7 +290,6 @@ function viewHome() {
         <div class="row"><button class="btn p" data-go="new">+ Nouveau code</button></div></div>
       <div class="card links"><h2>Liens utiles</h2>
         <a href="${APPS.primaire.url}" target="_blank" rel="noopener">Application Œil de Parent <small>préscolaire → CM2</small></a>
-        <a href="${APPS.college.url}" target="_blank" rel="noopener">Œil de Parent Collège <small>6e → 3e</small></a>
         <a href="${APPS.primaire.repo}" target="_blank" rel="noopener">Dépôt GitHub <small>fichiers de l'application</small></a>
         <a href="${APPS.primaire.repo}/actions" target="_blank" rel="noopener">Mises en ligne <small>suivi des publications</small></a></div></div>
     ${SESS ? "" : `<div class="card"><h2>Base de données en ligne</h2><p class="muted" style="margin:0">Connectez-vous (Réglages) pour retrouver le même registre sur tous vos appareils, voir les téléphones activés, suspendre un code et publier des annonces.</p></div>`}`;
@@ -303,8 +297,7 @@ function viewHome() {
 }
 /* ---------- Nouveau code ---------- */
 function classOptions(sel) {
-  return `<optgroup label="Œil de Parent (préscolaire et primaire)">${CLASSES.filter((c) => c.app === "primaire").map((c) => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</optgroup>
-    <optgroup label="Œil de Parent Collège">${CLASSES.filter((c) => c.app === "college").map((c) => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</optgroup>`;
+  return CLASSES.map((c) => `<option value="${c.id}" ${c.id === sel ? "selected" : ""}>${esc(c.name)}</option>`).join("");
 }
 function buildMessage(x, code) {
   const c = clsById(x.cls), A = APPS[c.app]; const link = A.url + "#/activer/" + code;
@@ -382,7 +375,7 @@ async function viewActs() {
   if (!SESS) { $("#main").innerHTML = `<div class="card"><h2>Activations</h2><p class="muted">Connectez-vous à la base en ligne (Réglages) pour voir les téléphones activés.</p><div class="row"><button class="btn p" id="gs">Aller aux réglages</button></div></div>`; $("#gs").onclick = () => { TAB = "settings"; mainScreen(); }; return; }
   $("#main").innerHTML = `<div class="card"><h2>Téléphones activés</h2><p class="muted" style="margin-top:0">Chaque téléphone signale son activation dès qu'il est connecté à internet (code du téléphone et classe seulement, aucune donnée sur l'enfant).</p><div id="al" class="muted">Chargement…</div></div>`;
   try {
-    const rows = await sb("activations?select=*&order=created_at.desc&limit=500");
+    const rows = await sb("activations?select=*&app=eq.primaire&order=created_at.desc&limit=500");
     const byDev = new Map(DATA.sales.map((x) => [x.dev, x]));
     const prodName = (p) => (CLASSES.find((c) => c.product === p) || {}).name || OLD_PRODUCTS[p] || p;
     const sold = new Set(DATA.sales.map((x) => x.dev + "|" + x.product));
@@ -422,7 +415,7 @@ function viewMessages() {
     <div id="ml" style="margin-top:.8rem"></div></div>
     <div class="card"><h2>Annonce dans l'application</h2><p class="muted" style="margin-top:0">Le message s'affiche une fois chez chaque parent, à la prochaine ouverture de l'application avec internet.</p>
       ${SESS ? `<textarea id="an" maxlength="600" placeholder="Ex. : Nouveau ! Les leçons de CM1 sont disponibles."></textarea>
-      <div class="two"><select id="aa"><option value="">Toutes les applications</option><option value="primaire">Œil de Parent (préscolaire → CM2)</option><option value="college">Œil de Parent Collège</option></select><select id="al2"><option value="">Toutes les classes</option>${CLASSES.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></div>
+      <div><input type="hidden" id="aa" value="primaire"><select id="al2"><option value="">Toutes les classes</option>${CLASSES.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select></div>
       <label for="au">Jusqu'au (facultatif)</label><input type="date" id="au">
       <div class="row"><button class="btn p" id="ap">Publier l'annonce</button></div><div id="alist" style="margin-top:.8rem"></div>` : `<p class="muted">Connectez-vous à la base en ligne (Réglages) pour publier des annonces.</p>`}</div>`;
   $("#sv").onclick = () => { ["activation", "relance", "nouveautes"].forEach((k) => (DATA.templates[k] = $("#t-" + k).value)); save(); toast("Modèles enregistrés"); };
@@ -435,7 +428,7 @@ function viewMessages() {
   };
   $("#mt").onchange = drawL; $("#mc").onchange = drawL; drawL();
   if (SESS) {
-    const drawA = async () => { try { const rows = await sb("announcements?select=*&order=created_at.desc&limit=20"); $("#alist").innerHTML = rows.map((a) => `<div class="row" style="margin-top:.4rem;justify-content:space-between;background:var(--bg);border-radius:12px;padding:.55rem .75rem"><span style="flex:1;min-width:0">${esc(a.message)}<div class="tiny">${fmtD(a.created_at)}${a.level ? " · " + esc(clsById(a.level).name) : ""}${a.until ? " · jusqu'au " + fmtD(a.until) : ""} · ${a.active ? "<b style='color:var(--ok)'>affichée</b>" : "retirée"}</div></span>${a.active ? `<button class="btn r sm" data-off="${a.id}">Retirer</button>` : ""}</div>`).join("");
+    const drawA = async () => { try { const rows = await sb("announcements?select=*&or=(app.is.null,app.eq.primaire)&order=created_at.desc&limit=20"); $("#alist").innerHTML = rows.map((a) => `<div class="row" style="margin-top:.4rem;justify-content:space-between;background:var(--bg);border-radius:12px;padding:.55rem .75rem"><span style="flex:1;min-width:0">${esc(a.message)}<div class="tiny">${fmtD(a.created_at)}${a.level ? " · " + esc(clsById(a.level).name) : ""}${a.until ? " · jusqu'au " + fmtD(a.until) : ""} · ${a.active ? "<b style='color:var(--ok)'>affichée</b>" : "retirée"}</div></span>${a.active ? `<button class="btn r sm" data-off="${a.id}">Retirer</button>` : ""}</div>`).join("");
       $$("[data-off]").forEach((b) => (b.onclick = async () => { await sb("announcements?id=eq." + b.dataset.off, { method: "PATCH", body: JSON.stringify({ active: false }) }); drawA(); })); } catch (e) { $("#alist").innerHTML = `<div class="msg err">${esc(e.message)}</div>`; } };
     $("#ap").onclick = async () => { const m = $("#an").value.trim(); if (!m) return; try { await sb("announcements", { method: "POST", headers: { Prefer: "return=minimal" }, body: JSON.stringify({ message: m, app: $("#aa").value || null, level: $("#al2").value || null, until: $("#au").value ? new Date($("#au").value + "T23:59:59").toISOString() : null }) }); $("#an").value = ""; toast("Annonce publiée"); drawA(); } catch (e) { toast(e.message); } };
     drawA();
