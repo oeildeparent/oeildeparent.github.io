@@ -1,5 +1,5 @@
 // Service hors connexion d'Œil de Parent by ProCampus
-const CACHE = "oeil-parent-202612140610";
+const CACHE = "oeil-parent-202612140707";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png", "./favicon-48.png", "./en-ligne.js", "./matieres/catalogue.js", "./matieres/sciences.js", "./matieres/histoire.js", "./matieres/geographie.js", "./matieres/ecm.js", "./matieres/tic.js", "./matieres/grammaire.js", "./matieres/conjugaison.js", "./matieres/orthographe.js", "./matieres/vocabulaire.js", "./matieres/expression.js", "./matieres/arithmetique.js", "./matieres/geometrie.js", "./matieres/metrique.js"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" }))))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {

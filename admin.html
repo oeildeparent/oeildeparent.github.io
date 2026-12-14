@@ -89,9 +89,23 @@ th{color:var(--ink3);font-size:.75rem;text-transform:uppercase;letter-spacing:.0
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+/* ============ Transfert depuis l'ancienne adresse ============
+   L'ancienne adresse (igbcenter-boop.github.io/oeil-de-parent) renvoie ici avec les données du téléphone dans l'adresse :
+   #import=<données>&then=<page>. On les reprend seulement si ce téléphone n'a encore rien ici. */
+(function () {
+  try {
+    const m = location.hash.match(/^#import=([A-Za-z0-9_-]+)(?:&then=(.*))?$/); if (!m) return;
+    let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0))));
+    const keys = Object.keys(d).filter((k) => /^(odp_admin_|pc_cm2_registre)/.test(k) && typeof d[k] === "string");
+    const hasHere = !!localStorage.getItem("odp_admin_key");
+    if (!hasHere) { keys.forEach((k) => localStorage.setItem(k, d[k])); sessionStorage.setItem("odp_import", keys.length ? "ok" : ""); }
+    history.replaceState(null, "", location.pathname + location.search + (m[2] ? decodeURIComponent(m[2]) : ""));
+  } catch (e) {}
+})();
 const K_KEY = "odp_admin_key", K_DATA = "odp_admin_data", K_OLD = "pc_cm2_registre";
 const APPS = {
-  primaire: { name: "Œil de Parent", url: "https://igbcenter-boop.github.io/oeil-de-parent/", repo: "https://github.com/igbcenter-boop/oeil-de-parent" },
+  primaire: { name: "Œil de Parent", url: "https://oeildeparent.github.io/", repo: "https://github.com/oeildeparent/oeildeparent.github.io" },
 };
 const CLASSES = [
   { id: "ps", name: "Petite section", app: "primaire", product: "PCPS" },

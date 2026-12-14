@@ -167,7 +167,7 @@ async function handler(req) {
     try {
       const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST",
-        headers: { Authorization: "Bearer " + orKey, "Content-Type": "application/json", "HTTP-Referer": "https://igbcenter-boop.github.io/oeil-de-parent/", "X-Title": "Oeil de Parent by ProCampus" },
+        headers: { Authorization: "Bearer " + orKey, "Content-Type": "application/json", "HTTP-Referer": "https://oeildeparent.github.io/", "X-Title": "Oeil de Parent by ProCampus" },
         body: JSON.stringify({
           models, temperature: 0.2, max_tokens: 6000, response_format: { type: "json_object" },
           messages: [{ role: "user", content: [{ type: "text", text: prompt(level, matiere, lines) }, ...images.map((u) => ({ type: "image_url", image_url: { url: u } }))] }],

@@ -13,13 +13,13 @@
 <meta property="og:site_name" content="Œil de Parent by ProCampus">
 <meta property="og:title" content="Œil de Parent by ProCampus : réviser le CM2 et réussir le CEP">
 <meta property="og:description" content="13 matières, 343 leçons lues par Madame Kaboré, cartes mémoire, exercices corrigés, examen blanc sur 20 et suivi des parents.">
-<meta property="og:url" content="https://igbcenter-boop.github.io/oeil-de-parent/">
-<meta property="og:image" content="https://igbcenter-boop.github.io/oeil-de-parent/apercu.jpg">
+<meta property="og:url" content="https://oeildeparent.github.io/">
+<meta property="og:image" content="https://oeildeparent.github.io/apercu.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://igbcenter-boop.github.io/oeil-de-parent/apercu.jpg">
+<meta name="twitter:image" content="https://oeildeparent.github.io/apercu.jpg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1001,6 +1001,20 @@ document.getElementById("app-icon").src = ICON_192;
 </script>
 <script>
 "use strict";
+/* ============ Transfert depuis l'ancienne adresse ============
+   L'ancienne adresse (igbcenter-boop.github.io/oeil-de-parent) renvoie ici avec les données du téléphone dans l'adresse :
+   #import=<données>&then=<page>. On les reprend seulement si ce téléphone n'a encore rien ici. */
+(function () {
+  try {
+    const m = location.hash.match(/^#import=([A-Za-z0-9_-]+)(?:&then=(.*))?$/); if (!m) return;
+    let b = m[1].replace(/-/g, "+").replace(/_/g, "/"); while (b.length % 4) b += "=";
+    const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b), (c) => c.charCodeAt(0))));
+    const keys = Object.keys(d).filter((k) => /^(oeil_parent_v1|odp_reported|procampus_)/.test(k) && typeof d[k] === "string");
+    const hasHere = (() => { try { const c = JSON.parse(localStorage.getItem("oeil_parent_v1") || "null"); return !!(c && ((c.kids || []).length || Object.keys(c.licences || {}).length)); } catch (e) { return false; } })();
+    if (!hasHere) { keys.forEach((k) => localStorage.setItem(k, d[k])); sessionStorage.setItem("odp_import", keys.length ? "ok" : ""); }
+    history.replaceState(null, "", location.pathname + location.search + (m[2] ? decodeURIComponent(m[2]) : ""));
+  } catch (e) {}
+})();
 /* ============ Utilitaires ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1658,6 +1672,7 @@ function mount(html, tab) { document.body.classList.remove("focus-mode"); app.in
 /* ===================== Page d'accueil : le chemin de l'école, de la petite section au CEP ===================== */
 let PREF_LEVEL = null;
 let FIRST_RENDER = true;
+if (sessionStorage.getItem("odp_import") === "ok") { sessionStorage.removeItem("odp_import"); setTimeout(() => toast("Vos codes et les progrès de vos enfants ont été transférés sur la nouvelle adresse."), 1200); }
 const LD_INFO = {
   ps: ["3 ans", "Les couleurs, les formes, les premiers nombres, la propreté et les comptines."],
   ms: ["4 ans", "Parler et observer, compter jusqu'à cinq, tracer des ronds et des boucles."],
