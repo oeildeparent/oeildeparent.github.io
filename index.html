@@ -864,6 +864,17 @@ body.landing-mode .shell{padding-top:0}
   .ld-pre .ld-stop:not(.on),.ld-pre .ld-finish:not(.on){opacity:1;transform:none}
   .ld-stop,.ld-finish,.ld-btn,.ld-enter{transition:none}
 }
+
+/* ---------- Encadré « Comment payer ? » ---------- */
+.pay-box{margin-top:1.1rem;background:linear-gradient(160deg,#FFF8EC,#FFFFFF);border:1.5px solid #F6D9A6;border-radius:20px;padding:1rem 1.05rem;box-shadow:0 10px 24px -18px rgba(150,95,0,.6)}
+.pay-t{display:block;font-family:var(--font-d);font-size:1.08rem;color:var(--ink)}
+.pay-p{font-size:.88rem;color:var(--ink-2);margin:.4rem 0 0;line-height:1.45}
+.pay-ops{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.pay-op{border-radius:14px;padding:.6rem .7rem;color:#fff;box-shadow:0 8px 16px -10px rgba(0,0,0,.5)}
+.pay-op .pay-n{display:block;font-size:.78rem;font-weight:700;opacity:.92}
+.pay-op b{display:block;font-size:1.15rem;letter-spacing:.02em;white-space:nowrap}
+.pay-op.om{background:linear-gradient(135deg,#FF8A1F,#E86100)}
+.pay-op.mm{background:linear-gradient(135deg,#1F6FE0,#0A4AA8)}
 </style>
 </head>
 <body>
@@ -2597,6 +2608,12 @@ const PACK = "PCPACK";
 const LIC = {}; /* produit -> code vérifié */
 /* WhatsApp de Pro Campus : administrateur principal, puis 2e numéro */
 const PC_WA = [{ num: "22657814353", txt: "57 81 43 53" }, { num: "22670815030", txt: "70 81 50 30" }];
+/* Paiement : les mêmes numéros servent au mobile money */
+const PRIX_CLASSE = "5 000 F CFA";
+const PAY_BOX = () => `<div class="pay-box"><b class="pay-t">Comment payer ?</b>
+  <p class="pay-p">Prix : <b>${PRIX_CLASSE}</b> par classe. Envoyez le paiement par mobile money :</p>
+  <div class="pay-ops"><div class="pay-op om"><span class="pay-n">Orange Money</span><b>${PC_WA[0].txt}</b></div><div class="pay-op mm"><span class="pay-n">Moov Money</span><b>${PC_WA[1].txt}</b></div></div>
+  <p class="pay-p">Puis envoyez sur WhatsApp la <b>capture du paiement</b> et le <b>code de ce téléphone</b> (bouton ci-dessous). Pro Campus vous renvoie votre code d'activation.</p></div>`;
 const waLink = (i, msg) => "https://wa.me/" + PC_WA[i].num + (msg ? "?text=" + encodeURIComponent(msg) : "");
 const prodName = (p) => p === PACK ? "Le pack complet" : (CATALOGUE.find((c) => c.product === p) || { name: "La matière" }).name;
 const anyLicence = () => Object.keys(LIC).length > 0;
@@ -2663,6 +2680,7 @@ function viewActivate(subjId, canBack = false) {
     <h1>${anyLicence() ? "Activer une classe" : "Bienvenue sur Œil de Parent by ProCampus"}</h1>
     <p>${anyLicence() ? `${lvName && !hasLevelLicence(lvWanted) ? `${cap(lvLe(lvWanted))} n'est pas encore activé${lvFull(lvWanted) ? "e" : ""} sur ce téléphone. ` : ""}Chaque classe a son code d'activation, qui ouvre toutes ses matières. Envoyez le code de ce téléphone à Pro Campus en précisant la classe.` : "Toutes les matières de la maternelle au CM2, et le suivi des parents. Chaque classe a son code d'activation, qui ouvre toutes ses matières, pour un téléphone : envoyez le code de ce téléphone à Pro Campus en précisant la classe."}</p>
     ${anyLicence() ? "" : installCard()}
+    ${PAY_BOX()}
     <div class="device-box"><span class="tiny">Code de ce téléphone</span><b id="dev">${esc(S.device)}</b>
       <div class="two" style="margin-top:.7rem"><button class="btn btn-soft btn-sm" id="copy-dev">Copier</button><a class="btn btn-ok btn-sm" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>
       <p class="tiny" style="margin-top:.65rem;text-align:center;line-height:1.5">WhatsApp Pro Campus : <span style="font-weight:700;color:var(--ink);white-space:nowrap">${PC_WA[0].txt}</span><br>ou 2ᵉ numéro : <a id="wa2" target="_blank" rel="noopener" style="font-weight:700;color:var(--indigo);text-decoration:none;white-space:nowrap">${PC_WA[1].txt}</a></p></div>
@@ -2673,7 +2691,7 @@ function viewActivate(subjId, canBack = false) {
     </form>
     <p class="tiny" style="margin-top:1.2rem">Une copie de l'application ne fonctionne pas sur un autre téléphone : chaque téléphone a son propre code.</p>`);
   bindGo(); bindInstall();
-  const msg = `Bonjour Pro Campus, je souhaite activer Œil de Parent (toutes les matières ${lvWanted ? lvDu(lvWanted) : "…"}). Code de mon téléphone : ${S.device}`;
+  const msg = `Bonjour Pro Campus, je souhaite activer Œil de Parent (toutes les matières ${lvWanted ? lvDu(lvWanted) : "…"}). J'ai payé ${PRIX_CLASSE} par Orange Money / Moov Money (capture jointe). Code de mon téléphone : ${S.device}`;
   $("#wa").href = waLink(0, msg); $("#wa2").href = waLink(1, msg);
   $("#copy-dev").onclick = async () => { try { await navigator.clipboard.writeText(S.device); toast("Code copié"); } catch (e) { toast("Recopiez le code à la main : " + S.device); } };
   $("#act-form").onsubmit = async (e) => {
