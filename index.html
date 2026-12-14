@@ -388,6 +388,60 @@ body.focus-mode .shell{padding-bottom:0}
 .bar-row .track{height:12px;border-radius:9px;background:#EEF0F6;overflow:hidden}
 .bar-row .track span{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .6s}
 .bar-row b{text-align:right;font-size:.86rem}
+.cg-card{background:linear-gradient(135deg,#E8EBFF,#D9DEFF);box-shadow:0 10px 22px -16px rgba(43,58,158,.8)}
+.cg-card .gc-ico{color:var(--indigo)}.cg-card .gc-go{color:var(--indigo)}
+.cg-lab{display:block;font-weight:700;font-size:.9rem;margin-bottom:.4rem}
+.cg-sel{width:100%;max-width:none}
+.cg-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-top:1rem}
+.cg-photos:empty{display:none}
+.cg-ph{position:relative;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#EEF0F6;box-shadow:var(--shadow)}
+.cg-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cg-ph button{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer}
+.cg-ph button svg{width:14px;height:14px}
+.cg-ph span{position:absolute;left:4px;bottom:4px;background:#fff;border-radius:99px;font-size:.7rem;font-weight:800;padding:.05rem .45rem}
+.cg-add{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
+.cg-pick{flex:1 1 10rem;justify-content:center;cursor:pointer}
+.cg-pick svg{width:18px;height:18px;vertical-align:-4px}
+.cg-pick.off{opacity:.45;pointer-events:none}
+.cg-send{width:100%;margin-top:1rem}
+.cg-err{margin-top:.8rem;background:var(--ko-soft)}
+.cg-wait{position:fixed;inset:0;z-index:90;background:rgba(18,24,64,.72);display:grid;place-items:center;padding:1.5rem;backdrop-filter:blur(3px)}
+.cg-wait-in{background:var(--surface);border-radius:22px;padding:1.6rem 1.4rem;text-align:center;max-width:22rem}
+.cg-wait-in b{display:block;font-size:1.1rem;margin-top:1rem}
+.cg-wait-in p{color:var(--ink-3);font-size:.9rem;margin-top:.4rem}
+.cg-eye{width:76px;height:44px;margin:0 auto;border-radius:50%/50%;border:4px solid var(--indigo);position:relative;overflow:hidden;animation:cgblink 2.6s infinite}
+.cg-eye span{position:absolute;top:50%;left:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--indigo);animation:cglook 2.6s infinite ease-in-out}
+@keyframes cglook{0%,100%{transform:translateX(-14px)}50%{transform:translateX(14px)}}
+@keyframes cgblink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+.cg-head{display:flex;align-items:center;gap:1rem;padding:1rem}
+.cg-head p{flex:1;font-size:.92rem;line-height:1.45}
+.cg-score{flex:none;width:86px;height:86px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--ok-soft);color:var(--ok)}
+.cg-score.mid{background:var(--mango-soft);color:#8A5A00}.cg-score.ko{background:var(--ko-soft);color:var(--ko)}
+.cg-score b{font-size:1.7rem;line-height:1}.cg-score small{font-size:.9rem}.cg-score span{font-size:.62rem;font-weight:700;margin-top:.2rem}
+.cg-train{width:100%;margin-top:1rem;white-space:normal;line-height:1.3}
+.cg-ref{margin-top:.6rem;padding-top:.6rem;border-top:1px dashed var(--line-2)}
+.cg-ref-t{display:block;font-weight:600;font-size:.88rem;margin-top:.1rem}
+.cg-ex{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.55rem}
+.cg-ex li{background:var(--surface);border-radius:14px;padding:.75rem .85rem;border-left:4px solid var(--ok);font-size:.9rem;line-height:1.45}
+.cg-ex li.ko{border-left-color:var(--ko)}
+.cg-ex p{margin-top:.35rem}
+.cg-ex-h{display:flex;align-items:flex-start;gap:.5rem}
+.cg-ex-q{flex:1;font-weight:600}
+.cg-ex-n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--indigo-soft);color:var(--indigo);font-size:.75rem;font-weight:800;margin-right:.35rem}
+.cg-k{color:var(--ink-3);font-size:.82rem}
+.cg-why{background:var(--paper,#F5F6FB);border-radius:10px;padding:.45rem .6rem;color:var(--ink-2,#333)}
+.cg-qs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.8rem}
+.cg-q{background:var(--surface);border-radius:16px;padding:.9rem;box-shadow:var(--shadow)}
+.cg-qt{font-weight:600;line-height:1.4;display:flex;align-items:flex-start}
+.cg-ch{display:flex;flex-direction:column;gap:.45rem;margin-top:.7rem}
+.cg-ch .opt{text-align:left;padding:.7rem .85rem;border-radius:12px;border:1.5px solid var(--line-2);background:var(--surface);font:inherit;cursor:pointer}
+.cg-ch .opt.good,.cg-in input.good{border-color:var(--ok);background:var(--ok-soft)}
+.cg-ch .opt.bad,.cg-in input.bad{border-color:var(--ko);background:var(--ko-soft)}
+.cg-in{display:flex;gap:.5rem;margin-top:.7rem}
+.cg-in input{flex:1;min-width:0;padding:.65rem .8rem;border-radius:12px;border:1.5px solid var(--line-2);font:inherit;font-size:1rem}
+.cg-fb{margin-top:.6rem;border-radius:10px;padding:.55rem .7rem;font-size:.88rem;line-height:1.45}
+.cg-fb.ok{background:var(--ok-soft);color:#0B5E3B}.cg-fb.ko{background:var(--ko-soft);color:#8A1F14}
+.cg-end{text-align:center;margin-top:1.4rem;padding:1.2rem;background:var(--surface);border-radius:18px;box-shadow:var(--shadow)}
 .gap-card{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin-top:1rem;padding:.9rem 1rem;border:0;border-radius:18px;background:linear-gradient(135deg,#FFF4DC,#FFE6C2);color:var(--ink);cursor:pointer;box-shadow:0 10px 22px -16px rgba(201,119,15,.8);font:inherit}
 .gap-card b{display:block;font-size:1rem}
 .gap-card .tiny{display:block;margin-top:.15rem}
@@ -1561,6 +1615,7 @@ function render() {
   updateTopbar();
   if (r === "matieres") { viewHub(); window.scrollTo(0, 0); return; }
   if (r === "lacunes") { viewGaps(); window.scrollTo(0, 0); return; }
+  if (r === "corriger") { if (a === "r") viewCorrection(+b || 0); else if (a === "x") viewTraining(+b || 0); else viewCorrect(); window.scrollTo(0, 0); return; }
   if (r === "aller") {
     const c = CAT_BY_ID[a]; const lid = b; const what = parts[3] === "cours" ? "cours" : "erreurs";
     if (!c || !c.ready || !hasLicence(a)) return go("#/lacunes");
@@ -1798,7 +1853,7 @@ function viewHub() {
   const lv = kidLevel(k); const CL = CATALOGUE.filter((c) => (c.level || "cm2") === lv);
   const groups = [...new Set(CL.map((c) => c.group))];
   mount(`<section class="hello"><h1>${hello}, ${esc(k.name)}</h1><p class="muted">${levelName(lv)} · Choisis la matière que tu veux réviser.</p></section>${installCard()}
-    ${hasLevelLicence(lv) ? `<button class="gap-card" data-go="#/lacunes"><span class="gc-ico">${ICON.bulb}</span><span><b>Mes points à travailler</b><span class="tiny">Les leçons à revoir dans toutes les matières, avec des exercices de rattrapage.</span></span><span class="gc-go">›</span></button>` : ""}
+    ${hasLevelLicence(lv) ? `<button class="gap-card" data-go="#/lacunes"><span class="gc-ico">${ICON.bulb}</span><span><b>Mes points à travailler</b><span class="tiny">Les leçons à revoir dans toutes les matières, avec des exercices de rattrapage.</span></span><span class="gc-go">›</span></button><button class="gap-card cg-card" style="margin-top:.6rem" data-go="#/corriger"><span class="gc-ico">${CAM_ICO}</span><span><b>Corriger un devoir en photo</b><span class="tiny">Photographie ton cahier : l'IA corrige et te propose des exercices.</span></span><span class="gc-go">›</span></button>` : ""}
     ${!CL.length ? `<p class="muted" style="margin-top:1.2rem">Les matières ${lvDu(lv)} arrivent bientôt.</p>` : !hasLevelLicence(lv) ? `<div class="advice" style="margin-top:1rem">${ICON.lock}<p>${cap(lvLe(lv))} n'est pas encore activé sur ce téléphone. <button class="link-btn" data-go="#/activer/niveau-${lv}">Activer ${lvLe(lv)}</button></p></div>` : ""}
     ${groups.map((g) => `<section class="subj-group"><h2>${esc(g)}</h2><div class="subjects">${CL.filter((c) => c.group === g).map((c) => {
       const lic = c.ready && hasLicence(c.id); const st = subjStats(k, c.id);
@@ -1842,7 +1897,7 @@ function viewGaps() {
     if (location.hash.replace(/^#\/?/, "").split("/")[0] !== "lacunes") return;
     const { items, exams } = computeGaps(k);
     const urgent = items.filter((x) => x.best < 50), conso = items.filter((x) => x.best >= 50);
-    const doneAny = subs.some((c) => { const d = (k.subj || {})[c.id]; return d && Object.keys(d.scores || {}).length; });
+    const doneAny = subs.some((c) => { const d = (k.subj || {})[c.id]; return d && Object.keys(d.scores || {}).length; }) || kidIA(k).length > 0;
     const jours = ["Aujourd'hui", "Demain", "Jour 3", "Jour 4", "Jour 5"];
     const plan = items.slice(0, 5);
     const row = (x) => `<li class="gap-it" style="--c:${x.c.color};--soft:${x.c.soft}">
@@ -1860,11 +1915,195 @@ function viewGaps() {
       ${items.length ? `<div class="kpis gap-kpis"><div class="kpi"><b>${urgent.length}</b><span>leçon${urgent.length > 1 ? "s" : ""} en difficulté (moins de 50 %)</span></div><div class="kpi"><b>${conso.length}</b><span>à consolider (50 à 79 %)</span></div></div>` : ""}
       ${plan.length ? `<section class="section panel"><h2 style="margin-bottom:.3rem">Programme de rattrapage</h2><p class="tiny" style="margin-bottom:.7rem">Une notion par jour : relire le cours (5 minutes), puis faire les exercices de rattrapage jusqu'à 80 %.</p>
         <ol class="gap-plan">${plan.map((x, i) => `<li><span class="gp-t"><span class="gp-d">${jours[i]}</span><b>${esc(x.l.title)}</b><span class="tiny">${esc(x.c.name)}</span></span><button class="btn btn-soft btn-sm" data-go="#/aller/${x.c.id}/${x.l.id}/erreurs">Commencer</button></li>`).join("")}</ol></section>` : ""}
+      ${(() => {
+        const lim = Date.now() - 60 * 86400000, seen = new Set(), L = [];
+        kidIA(k).forEach((h, hi) => { if (h.t < lim) return; h.r.lacunes.forEach((l) => { const key = l.notion.toLowerCase(); if (seen.has(key)) return; seen.add(key); L.push({ l, h, hi }); }); });
+        return L.length ? `<section class="section"><h2 style="margin-bottom:.3rem">Repérés sur les devoirs photographiés</h2><p class="tiny" style="margin-bottom:.7rem">D'après les corrections par photo des 60 derniers jours.</p><ul class="gap-list">${L.slice(0, 8).map(({ l, h, hi }) => {
+          const refs = l.lecons.map(lessonRef).filter(Boolean);
+          return `<li class="gap-it" style="--c:${l.gravite === "forte" ? "var(--ko)" : "#C9770F"}"><div class="gap-top"><div class="gap-txt"><span class="gap-s">${esc(h.r.matiere || "Devoir")} · ${fmtDate(h.t)}</span><b>${esc(l.notion)}</b></div><span class="badge ${l.gravite === "forte" ? "ko" : "mid"}">${l.gravite === "forte" ? "À revoir vite" : "À consolider"}</span></div>
+            <div class="gap-btns">${refs.slice(0, 1).map((x) => `<button class="btn btn-ghost btn-sm" data-go="#/aller/${x.sid}/${x.lid}/cours">Relire : ${esc(x.t)}</button>`).join("")}<button class="btn btn-primary btn-sm" data-go="#/corriger/${h.r.entrainement.length ? "x" : "r"}/${hi}">${h.r.entrainement.length ? "S'entraîner" : "Voir la correction"}</button></div></li>`;
+        }).join("")}</ul></section>` : "";
+      })()}
       ${exams.length ? `<section class="section">${exams.map((e) => `<div class="advice">${ICON.bulb}<p>Dernier examen blanc en <b>${esc(e.c.name)}</b> : ${String(e.note).replace(".", ",")}/20. Travaillez les leçons ci-dessous, puis refaites un examen blanc.</p></div>`).join("")}</section>` : ""}
       ${urgent.length ? `<section class="section"><h2 style="margin-bottom:.7rem">En difficulté</h2><ul class="gap-list">${urgent.map(row).join("")}</ul></section>` : ""}
       ${conso.length ? `<section class="section"><h2 style="margin-bottom:.7rem">À consolider</h2><ul class="gap-list">${conso.map(row).join("")}</ul></section>` : ""}
+      <button class="gap-card cg-card" style="margin-top:1.4rem" data-go="#/corriger"><span class="gc-ico">${CAM_ICO}</span><span><b>Corriger un devoir en photo</b><span class="tiny">Ajoutez les devoirs du cahier : l'IA repère d'autres points faibles.</span></span><span class="gc-go">›</span></button>
       <p class="tiny" style="margin-top:1.4rem;text-align:center">Une leçon quitte cette liste quand ${esc(k.name)} atteint 80 % ou plus.</p>`, PARENT_OPEN ? "parents" : "subjects");
     bindGo();
+  });
+}
+/* ============ Corriger un devoir (photo + IA) ============ */
+/* Les photos sont envoyées au service « corriger-devoir » de Pro Campus (Supabase), qui vérifie la licence et garde la clé de l'IA cachée.
+   Aucune photo n'est conservée : seul le résultat (corrections, points faibles, exercices) reste dans ce téléphone. */
+const CORR_FN = "https://nrssemwtkaaxpuwsdqyd.supabase.co/functions/v1/corriger-devoir";
+const CORR_PUB = "sb_publishable_7AqCdCnV4kGkvgthkD0__Q_KSTgklE9";
+const CORR = { photos: [], matiere: "", busy: false };
+const CAM_ICO = I('<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.6"/>');
+const kidIA = (k) => (k.ia = Array.isArray(k.ia) ? k.ia : []);
+function shrinkPhoto(file) {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => {
+      const max = 1600, r = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement("canvas"); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); };
+    img.src = url;
+  });
+}
+function lessonRef(code) {
+  const [sid, lid] = String(code).split(":"); const M = window.MATIERES && window.MATIERES[sid];
+  const l = M && M.lessons.find((x) => x.id === lid); const c = CAT_BY_ID[sid];
+  return l && c ? { sid, lid, t: l.title, c } : null;
+}
+function loadLevelSubjects(k) { return Promise.all(gapSubjects(k).map((c) => loadSubject(c.id).catch(() => null))); }
+function viewCorrect() {
+  const k = kid(); updateTopbar();
+  const subs = gapSubjects(k);
+  if (!subs.length) { mount(`<h1 style="margin-top:.4rem">Corriger un devoir</h1><p class="muted">Activez la classe ${lvDu(kidLevel(k))} pour utiliser la correction par photo.</p>`, "subjects"); return; }
+  const hist = kidIA(k);
+  mount(`<div style="margin-top:.4rem"><button class="link-btn" data-go="${PARENT_OPEN ? "#/parents" : "#/matieres"}">← Retour</button></div>
+    <h1 style="margin-top:.4rem">Corriger un devoir</h1>
+    <p class="muted" style="margin:.3rem 0 1rem">Photographiez un devoir fait par ${esc(k.name)} sur son cahier. L'IA le corrige, trouve ses points faibles, lui indique les leçons à relire et lui propose des exercices.</p>
+    <div class="advice">${CAM_ICO}<p><b>Pour une bonne photo :</b> cahier à plat, bonne lumière, sans ombre, toute la page visible. Jusqu'à 4 photos pour un même devoir.</p></div>
+    <section class="section panel">
+      <label class="cg-lab" for="cg-mat">Matière du devoir</label>
+      <select id="cg-mat" class="lvl-select cg-sel"><option value="">Je ne sais pas, ou plusieurs matières</option>${subs.map((c) => `<option value="${esc(c.name)}" ${CORR.matiere === c.name ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>
+      <div class="cg-photos" id="cg-photos"></div>
+      <div class="cg-add">
+        <label class="btn btn-soft cg-pick">${CAM_ICO} Prendre une photo<input type="file" accept="image/*" capture="environment" id="cg-cam" hidden></label>
+        <label class="btn btn-ghost cg-pick">Choisir dans la galerie<input type="file" accept="image/*" multiple id="cg-gal" hidden></label>
+      </div>
+      <button class="btn btn-primary cg-send" id="cg-send" disabled>Corriger avec l'IA</button>
+      <p class="tiny" style="margin-top:.7rem">Internet nécessaire. Les photos ne sont pas conservées : seul le résultat reste dans ce téléphone. L'IA peut se tromper, surtout si l'écriture est difficile à lire : vérifiez avec votre enfant.</p>
+    </section>
+    ${hist.length ? `<section class="section"><h2 style="margin-bottom:.7rem">Corrections précédentes</h2><ul class="todo-list">${hist.slice(0, 10).map((h, i) => `<li><span class="dom-ico" style="width:36px;height:36px;background:var(--indigo-soft);color:var(--indigo)">${CAM_ICO}</span><span class="t">${esc(h.r.matiere || h.matiere || "Devoir")}<span class="tiny" style="display:block;font-weight:500">${fmtDate(h.t)}${h.r.total ? ` · ${h.r.bonnes}/${h.r.total} juste${h.r.bonnes > 1 ? "s" : ""}` : ""}${h.r.lacunes.length ? ` · ${h.r.lacunes.length} point${h.r.lacunes.length > 1 ? "s" : ""} faible${h.r.lacunes.length > 1 ? "s" : ""}` : ""}</span></span><button class="btn btn-soft btn-sm" data-go="#/corriger/r/${i}">Voir</button></li>`).join("")}</ul></section>` : ""}`, PARENT_OPEN ? "parents" : "subjects");
+  bindGo();
+  const draw = () => {
+    $("#cg-photos").innerHTML = CORR.photos.map((u, i) => `<div class="cg-ph"><img src="${u}" alt="Photo ${i + 1} du devoir"><button aria-label="Retirer la photo ${i + 1}" data-rm="${i}">${ICON.x || "×"}</button><span>${i + 1}</span></div>`).join("");
+    $$("[data-rm]").forEach((b) => b.onclick = () => { CORR.photos.splice(+b.dataset.rm, 1); FX.s("tap"); draw(); });
+    $("#cg-send").disabled = !CORR.photos.length;
+    $$(".cg-pick").forEach((l) => l.classList.toggle("off", CORR.photos.length >= 4));
+  };
+  draw();
+  $("#cg-mat").onchange = (e) => { CORR.matiere = e.target.value; };
+  const add = async (files) => {
+    for (const f of [...files]) {
+      if (CORR.photos.length >= 4) { toast("4 photos au maximum pour un devoir."); break; }
+      try { CORR.photos.push(await shrinkPhoto(f)); } catch (e) { toast("Cette image n'a pas pu être ouverte."); }
+    }
+    FX.s("select"); draw();
+  };
+  $("#cg-cam").onchange = (e) => { add(e.target.files); e.target.value = ""; };
+  $("#cg-gal").onchange = (e) => { add(e.target.files); e.target.value = ""; };
+  $("#cg-send").onclick = () => sendCorrection(k);
+}
+async function sendCorrection(k) {
+  if (CORR.busy || !CORR.photos.length) return;
+  if (navigator.onLine === false) return toast("Pas de connexion internet. Réessayez quand le téléphone est connecté.");
+  CORR.busy = true;
+  const ov = document.createElement("div"); ov.className = "cg-wait"; ov.setAttribute("role", "status");
+  ov.innerHTML = `<div class="cg-wait-in"><div class="cg-eye" aria-hidden="true"><span></span></div><b>Correction en cours…</b><p>L'IA lit le devoir de ${esc(k.name)}. Cela prend en général moins d'une minute.</p></div>`;
+  document.body.appendChild(ov);
+  const end = () => { CORR.busy = false; ov.remove(); };
+  try {
+    await loadLevelSubjects(k);
+    const lessons = [];
+    gapSubjects(k).forEach((c) => { const M = window.MATIERES[c.id]; if (M) M.lessons.forEach((l) => lessons.push({ s: c.id, id: l.id, m: c.name, t: l.title })); });
+    const ctl = window.AbortController ? new AbortController() : null; const tm = ctl ? setTimeout(() => ctl.abort(), 120000) : 0;
+    const r = await fetch(CORR_FN, { method: "POST", signal: ctl ? ctl.signal : undefined, headers: { "Content-Type": "application/json", apikey: CORR_PUB },
+      body: JSON.stringify({ device: S.device, level: kidLevel(k), matiere: CORR.matiere, lic: S.licences, images: CORR.photos, lessons }) });
+    clearTimeout(tm);
+    const j = await r.json().catch(() => null);
+    end();
+    if (!r.ok || !j || !j.ok) { FX.s("ko"); return corrError((j && j.erreur) || (r.status === 404 ? "La correction par photo n'est pas encore ouverte par Pro Campus." : "La correction n'a pas pu être faite. Réessayez dans quelques minutes.")); }
+    const res = j.resultat;
+    if (res.lisible === false) { FX.s("ko"); return corrError(res.message || "La photo n'a pas pu être lue. Reprenez-la à plat, avec une bonne lumière."); }
+    const h = kidIA(k); h.unshift({ t: Date.now(), matiere: CORR.matiere, r: res }); k.ia = h.slice(0, 20);
+    touchDay(k); save(); CORR.photos = []; FX.s("done"); FX.v(20);
+    if (typeof j.restant === "number") toast(j.restant > 0 ? `Encore ${j.restant} correction${j.restant > 1 ? "s" : ""} possible${j.restant > 1 ? "s" : ""} aujourd'hui.` : "C'était la dernière correction possible aujourd'hui.");
+    go("#/corriger/r/0");
+  } catch (e) { end(); FX.s("ko"); corrError(e && e.name === "AbortError" ? "La correction prend trop de temps. Vérifiez la connexion et réessayez." : "Impossible de joindre le service de correction. Vérifiez la connexion internet."); }
+}
+function corrError(msg) {
+  const box = document.createElement("div"); box.className = "advice cg-err"; box.innerHTML = `${ICON.bulb}<p>${esc(msg)}</p>`;
+  const old = $(".cg-err"); if (old) old.remove();
+  const sec = $(".cg-send"); if (sec) sec.insertAdjacentElement("afterend", box); else toast(msg);
+}
+function viewCorrection(i) {
+  const k = kid(); const h = kidIA(k)[i]; if (!h) return go("#/corriger");
+  app.innerHTML = `<div class="loading view"><p>Ouverture de la correction…</p></div>`;
+  loadLevelSubjects(k).then(() => {
+    const r = h.r; const n = r.total, b = r.bonnes;
+    const pct = n ? Math.round((b / n) * 100) : null;
+    mount(`<div style="margin-top:.4rem"><button class="link-btn" data-go="#/corriger">← Corriger un devoir</button></div>
+      <h1 style="margin-top:.4rem">Correction du devoir</h1>
+      <p class="muted" style="margin:.3rem 0 1rem">${esc(k.name)} · ${esc(r.matiere || h.matiere || "Devoir")} · ${fmtDate(h.t)}</p>
+      <section class="report cg-head">
+        ${n ? `<div class="cg-score ${pct >= 80 ? "ok" : pct >= 50 ? "mid" : "ko"}"><b>${b}<small>/${n}</small></b><span>réponse${b > 1 ? "s" : ""} juste${b > 1 ? "s" : ""}</span></div>` : ""}
+        <p>${esc(r.resume || "Voici la correction de l'IA.")}</p>
+      </section>
+      ${r.entrainement.length ? `<button class="btn btn-primary cg-train" data-go="#/corriger/x/${i}">S'entraîner : ${r.entrainement.length} exercices sur ses points faibles${typeof h.score === "number" ? ` (dernier score ${h.score} %)` : ""}</button>` : ""}
+      ${r.lacunes.length ? `<section class="section"><h2 style="margin-bottom:.7rem">Points faibles repérés</h2><ul class="gap-list">${r.lacunes.map((l) => {
+        const refs = l.lecons.map(lessonRef).filter(Boolean);
+        return `<li class="gap-it" style="--c:${l.gravite === "forte" ? "var(--ko)" : "#C9770F"}"><div class="gap-top"><div class="gap-txt"><b>${esc(l.notion)}</b><span class="tiny">${esc(l.explication)}</span></div><span class="badge ${l.gravite === "forte" ? "ko" : "mid"}">${l.gravite === "forte" ? "À revoir vite" : "À consolider"}</span></div>
+          ${refs.map((x) => `<div class="cg-ref"><span class="gap-s" style="--c:${x.c.color}">${esc(x.c.name)}</span><span class="cg-ref-t">${esc(x.t)}</span><div class="gap-btns"><button class="btn btn-ghost btn-sm" data-go="#/aller/${x.sid}/${x.lid}/cours">Relire le cours</button><button class="btn btn-soft btn-sm" data-go="#/aller/${x.sid}/${x.lid}/erreurs">Exercices de la leçon</button></div></div>`).join("")}</li>`;
+      }).join("")}</ul></section>` : ""}
+      ${r.exercices.length ? `<section class="section"><h2 style="margin-bottom:.7rem">Correction, exercice par exercice</h2><ul class="cg-ex">${r.exercices.map((e, j) => `<li class="${e.correct ? "ok" : "ko"}">
+        <div class="cg-ex-h"><span class="cg-ex-n">${j + 1}</span><span class="cg-ex-q">${esc(e.enonce)}</span><span class="badge ${e.correct ? "ok" : "ko"}">${e.correct ? "Juste" : "À corriger"}</span></div>
+        ${e.reponse_eleve ? `<p><span class="cg-k">Réponse de ${esc(k.name)} :</span> ${esc(e.reponse_eleve)}</p>` : ""}
+        ${!e.correct && e.correction ? `<p><span class="cg-k">Bonne réponse :</span> <b>${esc(e.correction)}</b></p>` : ""}
+        ${e.explication ? `<p class="cg-why">${esc(e.explication)}</p>` : ""}</li>`).join("")}</ul></section>` : ""}
+      ${r.conseils.length ? `<section class="section"><h2 style="margin-bottom:.7rem">Conseils pour le parent</h2>${r.conseils.map((c) => `<div class="advice">${ICON.bulb}<p>${esc(c)}</p></div>`).join("")}</section>` : ""}
+      <p class="tiny" style="margin-top:1.4rem;text-align:center">Correction proposée par une intelligence artificielle : elle peut se tromper. En cas de doute, vérifiez avec le cahier ou le maître.</p>
+      <button class="btn btn-ghost" style="width:100%;margin-top:1rem" data-go="#/corriger">${CAM_ICO} Corriger un autre devoir</button>`, PARENT_OPEN ? "parents" : "subjects");
+    bindGo();
+  });
+}
+const normAns = (t) => String(t || "").toLowerCase().normalize("NFC").replace(/[\s  ]+/g, "").replace(/[.!?;]+$/, "").replace(/,/g, ".").replace(/’/g, "'");
+function viewTraining(i) {
+  const k = kid(); const h = kidIA(k)[i]; if (!h || !h.r.entrainement.length) return go("#/corriger");
+  const qs = h.r.entrainement; const got = {};
+  document.body.classList.add("focus-mode");
+  app.innerHTML = `<div class="view cg-run"><div style="margin-top:.4rem"><button class="link-btn" data-go="#/corriger/r/${i}">← Retour à la correction</button></div>
+    <h1 style="margin-top:.4rem">Entraînement</h1><p class="muted" style="margin:.3rem 0 1rem">${qs.length} exercices préparés pour ${esc(k.name)}, sur ses points faibles.</p>
+    <ol class="cg-qs">${qs.map((q, j) => `<li class="cg-q" data-q="${j}"><p class="cg-qt"><span class="cg-ex-n">${j + 1}</span>${esc(q.question)}</p>
+      ${q.type === "qcm" ? `<div class="cg-ch">${q.choix.map((c, m) => `<button class="opt" data-c="${m}">${esc(c)}</button>`).join("")}</div>`
+        : `<div class="cg-in"><input type="text" inputmode="text" autocomplete="off" aria-label="Ta réponse" placeholder="Ta réponse"><button class="btn btn-primary btn-sm">Vérifier</button></div>`}
+      <div class="cg-fb" hidden></div></li>`).join("")}</ol>
+    <div class="cg-end" hidden></div></div>`;
+  bindGo();
+  const finish = () => {
+    if (Object.keys(got).length < qs.length) return;
+    const ok = Object.values(got).filter(Boolean).length; const pct = Math.round((ok / qs.length) * 100);
+    h.score = pct; save();
+    const e = $(".cg-end"); e.hidden = false;
+    e.innerHTML = `<div class="score"><span>${ok}</span><small> / ${qs.length}</small></div><p class="muted">${pct >= 80 ? "Bravo ! Ce point faible est en train de devenir une force." : "Relis les leçons conseillées, puis refais l'entraînement."}</p>
+      <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-ghost" id="cg-again">Recommencer</button><button class="btn btn-primary" data-go="#/corriger/r/${i}">Voir les leçons à relire</button></div>`;
+    bindGo(e); $("#cg-again").onclick = () => viewTraining(i);
+    if (pct >= 80) FX.s("done"); e.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  const mark = (li, j, ok, shown) => {
+    got[j] = ok; FX.s(ok ? "ok" : "ko"); FX.v(ok ? 15 : [30, 40, 30]);
+    const q = qs[j]; const fb = $(".cg-fb", li); fb.hidden = false; fb.className = "cg-fb " + (ok ? "ok" : "ko");
+    fb.innerHTML = `<b>${ok ? "Juste !" : "Pas tout à fait."}</b>${ok ? "" : ` La bonne réponse est : <b>${esc(shown)}</b>.`}${q.explication ? `<br>${esc(q.explication)}` : ""}`;
+    finish();
+  };
+  $$(".cg-q").forEach((li) => {
+    const j = +li.dataset.q, q = qs[j];
+    if (q.type === "qcm") $$(".opt", li).forEach((b) => b.onclick = () => {
+      if (j in got) return; const m = +b.dataset.c;
+      $$(".opt", li).forEach((x, n) => { x.disabled = true; if (n === q.bonne) x.classList.add("good"); });
+      if (m !== q.bonne) b.classList.add("bad");
+      mark(li, j, m === q.bonne, q.choix[q.bonne]);
+    });
+    else {
+      const inp = $("input", li), btn = $("button", li);
+      const check = () => { if (j in got || !inp.value.trim()) return; const v = normAns(inp.value); const ok = [q.reponse, ...q.acceptees].some((a) => normAns(a) === v); inp.disabled = btn.disabled = true; inp.classList.add(ok ? "good" : "bad"); mark(li, j, ok, q.reponse); };
+      btn.onclick = check; inp.onkeydown = (e) => { if (e.key === "Enter") check(); };
+    }
   });
 }
 /* ============ Accueil ============ */
@@ -2580,6 +2819,7 @@ function viewParents() {
           <span role="cell" class="${s.last && (Date.now() - s.last) > 3 * 86400000 ? "late" : ""}">${s.last ? fmtDate(s.last) : "Jamais"}</span></button>`; }).join("")}
       </div><p class="tiny" style="margin-top:.5rem">Touchez un enfant pour voir son bilan détaillé ci-dessous.</p></section>` : ""}
     <button class="gap-card" data-go="#/lacunes" style="margin-top:.9rem"><span class="gc-ico">${ICON.bulb}</span><span><b>Points à travailler de ${esc(k.name)}</b><span class="tiny">Toutes les matières : leçons faibles, cours à relire, exercices de rattrapage et programme jour par jour.</span></span><span class="gc-go">›</span></button>
+    <button class="gap-card cg-card" style="margin-top:.6rem" data-go="#/corriger"><span class="gc-ico">${CAM_ICO}</span><span><b>Corriger un devoir en photo</b><span class="tiny">Photographiez le cahier : l'IA corrige, repère les lacunes et propose des exercices.</span></span><span class="gc-go">›</span></button>
     <section class="section"><h2 style="margin-bottom:.7rem">Toutes les matières ${lvDu(kidLevel(k))}</h2>
       <div class="kids-table" role="table" aria-label="Bilan par matière">
         <div class="kt-row kt-head" role="row"><span role="columnheader">Matière</span><span role="columnheader">Maîtrisées</span><span role="columnheader">Moyenne</span><span role="columnheader">Temps</span><span role="columnheader">Examen</span></div>

@@ -73,3 +73,12 @@ Une classe n'apparaît dans l'application que lorsqu'au moins une de ses matièr
 - `admin.html` : espace d'administration (codes d'activation, registre des ventes, activations, suspensions, annonces). Il ne contient aucune clé privée : la clé est importée une fois depuis le générateur et chiffrée avec le mot de passe administrateur dans le navigateur.
 - `en-ligne.js` : liaison de l'application avec la base Supabase (signalement des activations, suspensions, annonces). **Ne pas retirer** la ligne `<script src="en-ligne.js" defer></script>` à la fin de `index.html`.
 - Base Supabase : projet `nrssemwtkaaxpuwsdqyd`. Tables `admins`, `sales`, `activations`, `revoked`, `announcements`, protégées par RLS. Seule la clé publique (« publishable ») figure dans le code.
+
+## Correction d'un devoir en photo (IA)
+
+- Écran `#/corriger` : le parent photographie le cahier (jusqu'à 4 photos, réduites à 1600 px), choisit la matière, puis « Corriger avec l'IA ».
+- Les photos partent vers la fonction Supabase `corriger-devoir` (`supabase/functions/corriger-devoir/index.ts`), qui :
+  vérifie la licence de la classe (même clé publique que l'application), refuse les téléphones suspendus,
+  limite à `CORRECTIONS_PAR_JOUR` (5 par défaut) par téléphone et par jour, appelle OpenRouter (modèle `OPENROUTER_MODEL`, par défaut `google/gemini-2.5-flash`), et ne garde aucune photo.
+- Résultat gardé dans le téléphone (`enfant.ia`, 20 dernières corrections) : correction exercice par exercice, points faibles reliés aux leçons de l'application, exercices d'entraînement, conseils au parent. Les points faibles apparaissent aussi dans « Points à travailler » (`#/lacunes`).
+- Installation : lancer `supabase/correction_photo.sql`, déployer la fonction `corriger-devoir` avec « Verify JWT » désactivé, créer le secret `OPENROUTER_API_KEY`.
