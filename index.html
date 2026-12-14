@@ -388,6 +388,29 @@ body.focus-mode .shell{padding-bottom:0}
 .bar-row .track{height:12px;border-radius:9px;background:#EEF0F6;overflow:hidden}
 .bar-row .track span{display:block;height:100%;border-radius:9px;background:var(--c);transition:width .6s}
 .bar-row b{text-align:right;font-size:.86rem}
+.gap-card{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;margin-top:1rem;padding:.9rem 1rem;border:0;border-radius:18px;background:linear-gradient(135deg,#FFF4DC,#FFE6C2);color:var(--ink);cursor:pointer;box-shadow:0 10px 22px -16px rgba(201,119,15,.8);font:inherit}
+.gap-card b{display:block;font-size:1rem}
+.gap-card .tiny{display:block;margin-top:.15rem}
+.gap-card .gc-ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:#C9770F}
+.gap-card .gc-ico svg{width:22px;height:22px}
+.gap-card .gc-go{margin-left:auto;font-size:1.6rem;color:#C9770F;line-height:1}
+.gap-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.6rem}
+.gap-it{background:var(--surface);border-radius:16px;padding:.8rem;border-left:4px solid var(--c)}
+.gap-top{display:flex;align-items:flex-start;gap:.65rem}
+.gap-top .dom-ico{flex:none;display:grid;place-items:center}
+.gap-top .dom-ico svg{width:18px;height:18px}
+.gap-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:.1rem}
+.gap-txt b{font-size:.95rem;line-height:1.3}
+.gap-s{font-size:.72rem;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.03em}
+.gap-btns{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.65rem;justify-content:flex-end}
+.gap-btns .btn{font-size:.82rem;padding-left:.75rem;padding-right:.75rem}
+.gap-plan{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.45rem}
+.gap-plan li{display:flex;align-items:center;gap:.65rem;background:var(--paper,#F5F6FB);border-radius:12px;padding:.55rem .7rem}
+.gp-d{font-size:.72rem;font-weight:800;color:var(--indigo);text-transform:uppercase;letter-spacing:.04em}
+.gap-plan .btn{flex:none}
+.gp-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.gp-t b{font-size:.88rem;line-height:1.25}
+.gap-kpis{grid-template-columns:1fr 1fr}
 .advice{display:flex;gap:.7rem;background:var(--mango-soft);border-radius:16px;padding:.9rem;font-size:.9rem;line-height:1.45}
 .advice svg{width:22px;height:22px;flex:none;color:#B37400}
 .advice+.advice{margin-top:.5rem}
@@ -1537,6 +1560,12 @@ function render() {
   if (S.kids.length > 1 && !CHOSEN && r !== "parents") return viewWho();
   updateTopbar();
   if (r === "matieres") { viewHub(); window.scrollTo(0, 0); return; }
+  if (r === "lacunes") { viewGaps(); window.scrollTo(0, 0); return; }
+  if (r === "aller") {
+    const c = CAT_BY_ID[a]; const lid = b; const what = parts[3] === "cours" ? "cours" : "erreurs";
+    if (!c || !c.ready || !hasLicence(a)) return go("#/lacunes");
+    return openSubject(a, () => location.replace(what === "cours" ? "#/lecon/" + lid : "#/exercice/" + lid + "/erreurs"));
+  }
   if (r === "matiere") {
     const c = CAT_BY_ID[a];
     if (!c || !c.ready) return go("#/matieres");
@@ -1769,6 +1798,7 @@ function viewHub() {
   const lv = kidLevel(k); const CL = CATALOGUE.filter((c) => (c.level || "cm2") === lv);
   const groups = [...new Set(CL.map((c) => c.group))];
   mount(`<section class="hello"><h1>${hello}, ${esc(k.name)}</h1><p class="muted">${levelName(lv)} · Choisis la matière que tu veux réviser.</p></section>${installCard()}
+    ${hasLevelLicence(lv) ? `<button class="gap-card" data-go="#/lacunes"><span class="gc-ico">${ICON.bulb}</span><span><b>Mes points à travailler</b><span class="tiny">Les leçons à revoir dans toutes les matières, avec des exercices de rattrapage.</span></span><span class="gc-go">›</span></button>` : ""}
     ${!CL.length ? `<p class="muted" style="margin-top:1.2rem">Les matières ${lvDu(lv)} arrivent bientôt.</p>` : !hasLevelLicence(lv) ? `<div class="advice" style="margin-top:1rem">${ICON.lock}<p>${cap(lvLe(lv))} n'est pas encore activé sur ce téléphone. <button class="link-btn" data-go="#/activer/niveau-${lv}">Activer ${lvLe(lv)}</button></p></div>` : ""}
     ${groups.map((g) => `<section class="subj-group"><h2>${esc(g)}</h2><div class="subjects">${CL.filter((c) => c.group === g).map((c) => {
       const lic = c.ready && hasLicence(c.id); const st = subjStats(k, c.id);
@@ -1783,6 +1813,58 @@ function viewHub() {
     const c = CAT_BY_ID[b.dataset.subj];
     if (!c.ready) return toast(c.name + " arrive bientôt.");
     go("#/matiere/" + c.id);
+  });
+}
+/* ============ Points à travailler (toutes matières) ============ */
+/* Rassemble les leçons faibles de toutes les matières activées de la classe de l'enfant, à partir des quiz et des examens blancs. */
+function gapSubjects(k) { const lv = kidLevel(k); return CATALOGUE.filter((c) => c.ready && hasLicence(c.id) && (c.level || "cm2") === lv); }
+function computeGaps(k) {
+  const items = [], exams = [];
+  gapSubjects(k).forEach((c) => {
+    const M = window.MATIERES && window.MATIERES[c.id]; if (!M) return;
+    const d = (k.subj || {})[c.id]; if (!d) return;
+    M.lessons.forEach((l, i) => {
+      const sc = d.scores[l.id]; if (!sc || !sc.attempts || sc.best >= 80) return;
+      const dom = M.domains[l.domain] || {};
+      items.push({ c, l, n: i + 1, best: sc.best, wrong: (sc.wrong || []).length, dom: dom.name || "", t: sc.t || 0 });
+    });
+    if (d.exams && d.exams[0] && d.exams[0].note < 10) exams.push({ c, note: d.exams[0].note });
+  });
+  items.sort((a, b) => a.best - b.best || b.wrong - a.wrong || b.t - a.t);
+  return { items, exams };
+}
+function viewGaps() {
+  const k = kid(); updateTopbar();
+  const subs = gapSubjects(k);
+  if (!subs.length) { mount(`<h1 style="margin-top:.4rem">Points à travailler</h1><p class="muted">Activez la classe ${lvDu(kidLevel(k))} pour voir les points à travailler.</p>`, "subjects"); return; }
+  app.innerHTML = `<div class="loading view"><p>Analyse des résultats de ${esc(k.name)}…</p></div>`;
+  Promise.all(subs.map((c) => loadSubject(c.id).catch(() => null))).then(() => {
+    if (location.hash.replace(/^#\/?/, "").split("/")[0] !== "lacunes") return;
+    const { items, exams } = computeGaps(k);
+    const urgent = items.filter((x) => x.best < 50), conso = items.filter((x) => x.best >= 50);
+    const doneAny = subs.some((c) => { const d = (k.subj || {})[c.id]; return d && Object.keys(d.scores || {}).length; });
+    const jours = ["Aujourd'hui", "Demain", "Jour 3", "Jour 4", "Jour 5"];
+    const plan = items.slice(0, 5);
+    const row = (x) => `<li class="gap-it" style="--c:${x.c.color};--soft:${x.c.soft}">
+        <div class="gap-top"><span class="dom-ico" style="width:34px;height:34px;border-radius:10px;background:${x.c.soft};color:${x.c.color}">${I(x.c.icon)}</span>
+          <div class="gap-txt"><span class="gap-s">${esc(x.c.name)}${x.dom ? " · " + esc(x.dom) : ""}</span><b>${esc(x.l.title)}</b>
+          <span class="tiny">Meilleur score ${x.best} %${x.wrong ? ` · ${x.wrong} erreur${x.wrong > 1 ? "s" : ""} à refaire` : ""}</span></div>
+          <span class="badge ${x.best < 50 ? "ko" : "mid"}">${x.best} %</span></div>
+        <div class="gap-btns"><button class="btn btn-ghost btn-sm" data-go="#/aller/${x.c.id}/${x.l.id}/cours">Relire le cours</button>
+          <button class="btn btn-primary btn-sm" data-go="#/aller/${x.c.id}/${x.l.id}/erreurs">Exercices de rattrapage</button></div></li>`;
+    mount(`<div style="margin-top:.4rem"><button class="link-btn" data-go="${PARENT_OPEN ? "#/parents" : "#/matieres"}">← Retour</button></div>
+      <h1 style="margin-top:.4rem">Points à travailler</h1>
+      <p class="muted" style="margin:.3rem 0 1rem">${esc(k.name)} · ${levelName(kidLevel(k))} · toutes les matières, d'après ses exercices et ses examens blancs.</p>
+      ${!doneAny ? `<div class="advice">${ICON.bulb}<p>${esc(k.name)} n'a encore fait aucun exercice. Dès ses premiers quiz, ses points faibles apparaîtront ici avec les leçons à relire et les exercices de rattrapage.</p></div>`
+        : !items.length && !exams.length ? `<div class="advice">${ICON.bulb}<p>Bravo ! Aucune leçon sous 80 % pour le moment. Continuez les révisions et faites un examen blanc pour vérifier.</p></div>` : ""}
+      ${items.length ? `<div class="kpis gap-kpis"><div class="kpi"><b>${urgent.length}</b><span>leçon${urgent.length > 1 ? "s" : ""} en difficulté (moins de 50 %)</span></div><div class="kpi"><b>${conso.length}</b><span>à consolider (50 à 79 %)</span></div></div>` : ""}
+      ${plan.length ? `<section class="section panel"><h2 style="margin-bottom:.3rem">Programme de rattrapage</h2><p class="tiny" style="margin-bottom:.7rem">Une notion par jour : relire le cours (5 minutes), puis faire les exercices de rattrapage jusqu'à 80 %.</p>
+        <ol class="gap-plan">${plan.map((x, i) => `<li><span class="gp-t"><span class="gp-d">${jours[i]}</span><b>${esc(x.l.title)}</b><span class="tiny">${esc(x.c.name)}</span></span><button class="btn btn-soft btn-sm" data-go="#/aller/${x.c.id}/${x.l.id}/erreurs">Commencer</button></li>`).join("")}</ol></section>` : ""}
+      ${exams.length ? `<section class="section">${exams.map((e) => `<div class="advice">${ICON.bulb}<p>Dernier examen blanc en <b>${esc(e.c.name)}</b> : ${String(e.note).replace(".", ",")}/20. Travaillez les leçons ci-dessous, puis refaites un examen blanc.</p></div>`).join("")}</section>` : ""}
+      ${urgent.length ? `<section class="section"><h2 style="margin-bottom:.7rem">En difficulté</h2><ul class="gap-list">${urgent.map(row).join("")}</ul></section>` : ""}
+      ${conso.length ? `<section class="section"><h2 style="margin-bottom:.7rem">À consolider</h2><ul class="gap-list">${conso.map(row).join("")}</ul></section>` : ""}
+      <p class="tiny" style="margin-top:1.4rem;text-align:center">Une leçon quitte cette liste quand ${esc(k.name)} atteint 80 % ou plus.</p>`, PARENT_OPEN ? "parents" : "subjects");
+    bindGo();
   });
 }
 /* ============ Accueil ============ */
@@ -2497,6 +2579,7 @@ function viewParents() {
           <span role="cell"><b>${s.m}</b>/${LESSONS.length}</span><span role="cell">${s.avg === null ? "—" : s.avg + " %"}</span><span role="cell">${fmtMin(s.mins)}</span>
           <span role="cell" class="${s.last && (Date.now() - s.last) > 3 * 86400000 ? "late" : ""}">${s.last ? fmtDate(s.last) : "Jamais"}</span></button>`; }).join("")}
       </div><p class="tiny" style="margin-top:.5rem">Touchez un enfant pour voir son bilan détaillé ci-dessous.</p></section>` : ""}
+    <button class="gap-card" data-go="#/lacunes" style="margin-top:.9rem"><span class="gc-ico">${ICON.bulb}</span><span><b>Points à travailler de ${esc(k.name)}</b><span class="tiny">Toutes les matières : leçons faibles, cours à relire, exercices de rattrapage et programme jour par jour.</span></span><span class="gc-go">›</span></button>
     <section class="section"><h2 style="margin-bottom:.7rem">Toutes les matières ${lvDu(kidLevel(k))}</h2>
       <div class="kids-table" role="table" aria-label="Bilan par matière">
         <div class="kt-row kt-head" role="row"><span role="columnheader">Matière</span><span role="columnheader">Maîtrisées</span><span role="columnheader">Moyenne</span><span role="columnheader">Temps</span><span role="columnheader">Examen</span></div>
