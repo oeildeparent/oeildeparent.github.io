@@ -945,6 +945,31 @@ body.landing-mode .shell{padding-top:0}
 /* ---------- Encadré « Comment payer ? » ---------- */
 .ld-pay{max-width:34rem;margin:1.6rem auto 0;color:var(--ink)}
 .ld-pay .pay-box{margin-top:0}
+.wa-row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.6rem}
+.wa-btn{display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;text-decoration:none;border-radius:99px;padding:.45rem .95rem .45rem .55rem;font-weight:800;font-size:.98rem;line-height:1.1;box-shadow:0 4px 0 #1A9E4B,0 10px 18px -10px rgba(18,140,70,.8);white-space:nowrap;transition:transform .1s}
+.wa-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1A9E4B}
+.wa-btn span{display:flex;flex-direction:column;text-align:left}
+.wa-btn small{font-size:.62rem;font-weight:700;opacity:.9;letter-spacing:.03em;text-transform:uppercase}
+.wa-ico{width:28px;height:28px;flex:none}
+.wa-set{flex-wrap:wrap;gap:.5rem}.wa-set .wa-row{margin-top:0;justify-content:flex-end}
+.share-btn{display:inline-flex;align-items:center;gap:.5rem;border:0;border-radius:99px;padding:.65rem 1.15rem;font:inherit;font-weight:800;cursor:pointer;background:var(--indigo);color:#fff;box-shadow:0 4px 0 var(--indigo-deep)}
+.share-btn.sm{padding:.45rem .85rem;font-size:.85rem}
+.share-btn.light{background:#fff;color:var(--indigo-deep);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.share-btn:active{transform:translateY(3px);box-shadow:none}
+.sh-ico{width:18px;height:18px;flex:none}
+.ld-top-r{display:flex;align-items:center;gap:.5rem}
+.ld-share{display:inline-flex;align-items:center;gap:.35rem;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;border-radius:99px;padding:.5rem .8rem;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer}
+@media (max-width:420px){.ld-share span{display:none}.ld-share{padding:.5rem}.ld-have{white-space:nowrap;font-size:.8rem;padding:.5rem .75rem}.ld-logo b{white-space:nowrap}}
+.ld-end-share{margin-top:1.4rem}
+.ld-end-wa{margin:1.4rem 0 0;font-weight:700;opacity:.9}
+.share-sheet{position:fixed;inset:0;z-index:95;background:rgba(18,24,64,.55);display:flex;align-items:flex-end;justify-content:center}
+.ss-in{background:var(--surface,#fff);width:100%;max-width:30rem;border-radius:22px 22px 0 0;padding:1.2rem 1.1rem 1.4rem;display:flex;flex-direction:column;gap:.55rem;animation:ssup .2s ease-out}
+@keyframes ssup{from{transform:translateY(100%)}to{transform:none}}
+.ss-in b{font-size:1.1rem}.ss-in p{margin:0 0 .3rem;color:var(--ink-3);font-size:.9rem}
+.ss-opt{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;border-radius:14px;border:0;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;background:#EEF0F6;color:var(--ink)}
+.ss-opt svg{width:24px;height:24px;flex:none}
+.ss-wa{background:#25D366;color:#fff}.ss-fb{background:#1877F2;color:#fff}
+.ss-close{margin-top:.3rem;border:0;background:none;font:inherit;font-weight:700;color:var(--ink-3);padding:.5rem;cursor:pointer}
 .ld-pay-wa{text-align:center;margin:.8rem 0 0;font-size:.95rem;opacity:.9}
 .ld-pay-wa a{font-weight:800;white-space:nowrap;color:inherit}
 .pay-box{margin-top:1.1rem;background:linear-gradient(160deg,#FFF8EC,#FFFFFF);border:1.5px solid #F6D9A6;border-radius:20px;padding:1rem 1.05rem;box-shadow:0 10px 24px -18px rgba(150,95,0,.6)}
@@ -1716,7 +1741,7 @@ function viewLanding() {
       <div class="ld-wrap">
         <div class="ld-top">
           <a class="ld-logo" href="#/bienvenue" aria-label="Œil de Parent by ProCampus"><img src="icon-192.png" alt=""><span><b>Œil de Parent</b><small>by ProCampus</small></span></a>
-          <button class="ld-have" data-have>${anyLicence() ? "Ouvrir l'application" : "J'ai déjà un code"}</button>
+          <span class="ld-top-r"><button type="button" class="ld-share" data-share aria-label="Partager l'application">${SHARE_ICO}<span>Partager</span></button><button class="ld-have" data-have>${anyLicence() ? "Ouvrir l'application" : "J'ai déjà un code"}</button></span>
         </div>
         <div class="ld-hero-in"><div class="ld-hero-copy">
           <h1 class="ld-h1">Le chemin de l'école, de la petite section au CEP.</h1>
@@ -1761,7 +1786,7 @@ function viewLanding() {
           <li><div><b>Payez et recevez le code</b>Payez ${PRIX_CLASSE} par Orange Money ou Moov Money, puis envoyez la capture et le code du téléphone à Pro Campus par WhatsApp ; vous recevez le code d'activation de la classe.</div></li>
           <li><div><b>Suivez ses progrès</b>Dans l'espace parents, protégé par votre mot de passe : temps passé, leçons sues, notes.</div></li>
         </ol>
-        <div class="ld-pay">${PAY_BOX(true)}<p class="ld-pay-wa">WhatsApp Pro Campus : <a href="${waLink(0, "Bonjour Pro Campus, je souhaite des informations sur Œil de Parent.")}" target="_blank" rel="noopener">${PC_WA[0].txt}</a> · <a href="${waLink(1, "Bonjour Pro Campus, je souhaite des informations sur Œil de Parent.")}" target="_blank" rel="noopener">${PC_WA[1].txt}</a></p></div>
+        <div class="ld-pay">${PAY_BOX(true)}<p class="ld-pay-wa">Une question ? Écrivez à Pro Campus sur WhatsApp :</p><div class="wa-row">${waBtn(0, WA_INFO)}${waBtn(1, WA_INFO)}</div></div>
       </div>
     </section>
     <footer class="ld-end">
@@ -1769,6 +1794,8 @@ function viewLanding() {
         <h2 class="ld-h2">Un pas de plus chaque jour.</h2>
         <p>Dix minutes par jour suffisent pour avancer. Choisissez la classe et commencez aujourd'hui.</p>
         <a class="ld-btn ld-btn-sun" href="#chemin" data-scroll>Choisir la classe</a>
+        <div class="ld-end-share">${shareBtn("Partager avec d'autres parents", "light")}</div>
+        <p class="ld-end-wa">Contact Pro Campus sur WhatsApp</p><div class="wa-row">${waBtn(0, WA_INFO)}${waBtn(1, WA_INFO)}</div>
         <div class="ld-foot">Œil de Parent by ProCampus, Ouagadougou</div>
       </div>
     </footer>
@@ -1877,7 +1904,8 @@ function viewHub() {
         <span class="cnt">${!c.ready ? "En préparation" : lic ? `${st.m} / ${c.count} leçons maîtrisées` : `${c.count} leçons`}</span>
         ${lic ? `<span class="meter"><span style="width:${(st.m / c.count) * 100}%"></span></span>` : ""}</button>`;
     }).join("")}</div></section>`).join("")}
-    <p class="tiny" style="margin-top:1.6rem;text-align:center"><a href="#/bienvenue" style="color:var(--indigo);font-weight:600">Voir toutes les classes, de la petite section au CM2</a><br>Œil de Parent by ProCampus</p>`, "subjects");
+    <div style="text-align:center;margin-top:1.6rem">${shareBtn()}</div>
+    <p class="tiny" style="margin-top:1.2rem;text-align:center"><a href="#/bienvenue" style="color:var(--indigo);font-weight:600">Voir toutes les classes, de la petite section au CM2</a><br>Œil de Parent by ProCampus</p>`, "subjects");
   bindInstall(); bindGo();
   $$("[data-subj]").forEach((b) => b.onclick = () => {
     const c = CAT_BY_ID[b.dataset.subj];
@@ -2876,6 +2904,8 @@ function viewParents() {
       <div class="settings-row"><span>Compte parent<span class="tiny" style="display:block">${esc(S.parent.login)}</span></span><span style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-ghost btn-sm" id="chg-pw">Mot de passe</button><button class="btn btn-ghost btn-sm" id="chg-secret">Code secret</button></span></div>
       <div class="settings-row"><span>Code de ce téléphone</span><b style="font-size:.88rem">${esc(S.device)}</b></div>
       <div class="settings-row"><span>Abonnement<span class="tiny" style="display:block">${NIVEAUX.filter((n) => hasLevelLicence(n.id)).map((n) => n.name).join(", ") || "Non"} activé</span></span><button class="btn btn-soft btn-sm" data-go="#/activer">Activer une classe</button></div>
+      <div class="settings-row"><span>Partager l'application<span class="tiny" style="display:block">Envoyez le lien à d'autres parents</span></span>${shareBtn("Partager", "sm")}</div>
+      <div class="settings-row wa-set"><span>Contacter Pro Campus</span><div class="wa-row">${waBtn(0, WA_INFO + " Code de mon téléphone : " + S.device)}${waBtn(1, WA_INFO + " Code de mon téléphone : " + S.device)}</div></div>
       <div class="settings-row"><span>Installer sur le téléphone</span><button class="btn btn-soft btn-sm" id="install">${ICON.download.replace("<svg", '<svg width="16" height="16"')} Installer</button></div>
     </section>`, "parents");
   bindGo();
@@ -2960,6 +2990,32 @@ const PAY_BOX = (accueil) => `<div class="pay-box"><b class="pay-t">Comment paye
   <div class="pay-ops"><div class="pay-op om"><span class="pay-n">Orange Money</span><b>${PC_WA[0].txt}</b><span class="pay-h">au nom de ${PAY_TITULAIRE}</span></div><div class="pay-op mm"><span class="pay-n">Moov Money</span><b>${PC_WA[1].txt}</b><span class="pay-h">au nom de ${PAY_TITULAIRE}</span></div></div>
   <p class="pay-p">${accueil ? "Puis envoyez sur WhatsApp la <b>capture du paiement</b> et le <b>code du téléphone</b> (il s'affiche quand vous touchez « Entrer » sur la classe de votre enfant). Pro Campus vous renvoie le code d'activation." : "Puis envoyez sur WhatsApp la <b>capture du paiement</b> et le <b>code de ce téléphone</b> (bouton ci-dessous). Pro Campus vous renvoie votre code d'activation."}</p></div>`;
 const waLink = (i, msg) => "https://wa.me/" + PC_WA[i].num + (msg ? "?text=" + encodeURIComponent(msg) : "");
+/* Bouton WhatsApp vert : un toucher ouvre la conversation avec Pro Campus, message déjà écrit. */
+const WA_ICO = `<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11c0 2.4 1.1 4.5 3 6l-.9 3.6 3.8-2c1 .3 2 .4 3.1.4 5.1 0 9-3.6 9-8s-3.9-8-9-8z"/><circle cx="8.2" cy="11" r="1.3" fill="#25D366"/><circle cx="12" cy="11" r="1.3" fill="#25D366"/><circle cx="15.8" cy="11" r="1.3" fill="#25D366"/></svg>`;
+const waBtn = (i, msg, extra = "") => `<a class="wa-btn" href="${waLink(i, msg)}" target="_blank" rel="noopener" ${extra} aria-label="Écrire à Pro Campus sur WhatsApp au ${PC_WA[i].txt}">${WA_ICO}<span><small>WhatsApp</small>${PC_WA[i].txt}</span></a>`;
+const WA_INFO = "Bonjour Pro Campus, je souhaite des informations sur Œil de Parent.";
+/* Partager l'application : menu de partage du téléphone, sinon WhatsApp, Facebook ou copie du lien. */
+const APP_URL = "https://oeildeparent.github.io/";
+const SHARE_TXT = "Œil de Parent by ProCampus : révisions de la petite section au CM2, cours lus à voix haute, exercices corrigés, examens blancs et correction des devoirs du cahier en photo.";
+const SHARE_ICO = `<svg class="sh-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.3M8.3 13.3l7.4 4.3"/></svg>`;
+const shareBtn = (label = "Partager l'application", cls = "") => `<button type="button" class="share-btn ${cls}" data-share>${SHARE_ICO}<span>${label}</span></button>`;
+async function shareApp() {
+  try { FX.s("tap"); } catch (e) {}
+  if (navigator.share) { try { await navigator.share({ title: "Œil de Parent by ProCampus", text: SHARE_TXT, url: APP_URL }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  const old = document.querySelector(".share-sheet"); if (old) old.remove();
+  const t = encodeURIComponent(SHARE_TXT + " " + APP_URL);
+  const sh = document.createElement("div"); sh.className = "share-sheet"; sh.setAttribute("role", "dialog"); sh.setAttribute("aria-label", "Partager l'application");
+  sh.innerHTML = `<div class="ss-in"><b>Partager Œil de Parent</b><p>Envoyez le lien à d'autres parents.</p>
+    <a class="ss-opt ss-wa" href="https://wa.me/?text=${t}" target="_blank" rel="noopener">${WA_ICO}Sur WhatsApp</a>
+    <a class="ss-opt ss-fb" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(APP_URL)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>Sur Facebook</a>
+    <button class="ss-opt ss-cp" type="button">${SHARE_ICO}Copier le lien</button>
+    <button class="ss-close" type="button">Fermer</button></div>`;
+  document.body.appendChild(sh);
+  const close = () => sh.remove();
+  sh.onclick = (e) => { if (e.target === sh || e.target.closest(".ss-close") || e.target.closest("a")) setTimeout(close, 50); };
+  sh.querySelector(".ss-cp").onclick = async () => { try { await navigator.clipboard.writeText(APP_URL); toast("Lien copié : " + APP_URL); } catch (e) { toast("Le lien : " + APP_URL); } close(); };
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-share]"); if (b) { e.preventDefault(); shareApp(); } });
 const prodName = (p) => p === PACK ? "Le pack complet" : (CATALOGUE.find((c) => c.product === p) || { name: "La matière" }).name;
 const anyLicence = () => Object.keys(LIC).length > 0;
 /* Un code par classe. CM2 : PCPACK et tous les anciens codes CM2 (Sciences, par matière) ouvrent tout le CM2.
@@ -3027,8 +3083,9 @@ function viewActivate(subjId, canBack = false) {
     ${anyLicence() ? "" : installCard()}
     ${PAY_BOX()}
     <div class="device-box"><span class="tiny">Code de ce téléphone</span><b id="dev">${esc(S.device)}</b>
-      <div class="two" style="margin-top:.7rem"><button class="btn btn-soft btn-sm" id="copy-dev">Copier</button><a class="btn btn-ok btn-sm" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>
-      <p class="tiny" style="margin-top:.65rem;text-align:center;line-height:1.5">WhatsApp Pro Campus : <span style="font-weight:700;color:var(--ink);white-space:nowrap">${PC_WA[0].txt}</span><br>ou 2ᵉ numéro : <a id="wa2" target="_blank" rel="noopener" style="font-weight:700;color:var(--indigo);text-decoration:none;white-space:nowrap">${PC_WA[1].txt}</a></p></div>
+      <button class="btn btn-soft btn-sm" id="copy-dev" style="margin-top:.7rem;width:100%">Copier le code</button>
+      <p class="tiny" style="margin-top:.75rem;text-align:center">Envoyez-le à Pro Campus avec la capture du paiement :</p>
+      <div class="wa-row">${waBtn(0, "", 'id="wa"')}${waBtn(1, "", 'id="wa2"')}</div></div>
     <form id="act-form" novalidate>
       <label class="field"><span>Code d'activation reçu</span><textarea id="act-code" rows="3" class="code-input" autocomplete="off" spellcheck="false" placeholder="Collez ici le code envoyé par Pro Campus">${esc(prefill)}</textarea></label>
       <p class="form-err" id="form-err" role="alert" tabindex="-1" hidden></p>
@@ -3118,7 +3175,7 @@ function viewForgot() {
       <p class="form-err" id="form-err" role="alert" tabindex="-1" hidden></p>
       <button class="btn btn-primary btn-block" style="margin-top:1.4rem">Changer le mot de passe</button>
     </form>
-    <p class="tiny" style="margin-top:1.2rem">Code secret oublié aussi ? Contactez Pro Campus sur WhatsApp, au <a href="${waLink(0, "Bonjour Pro Campus, j'ai oublié mon code secret Œil de Parent. Code de mon téléphone : " + S.device)}" target="_blank" rel="noopener"><b>${PC_WA[0].txt}</b></a> ou au <a href="${waLink(1, "Bonjour Pro Campus, j'ai oublié mon code secret Œil de Parent. Code de mon téléphone : " + S.device)}" target="_blank" rel="noopener"><b>${PC_WA[1].txt}</b></a>, avec le code de ce téléphone : ${esc(S.device)}.</p>`);
+    <p class="tiny" style="margin-top:1.2rem">Code secret oublié aussi ? Contactez Pro Campus sur WhatsApp, avec le code de ce téléphone : ${esc(S.device)}.</p><div class="wa-row">${waBtn(0, "Bonjour Pro Campus, j'ai oublié mon code secret Œil de Parent. Code de mon téléphone : " + S.device)}${waBtn(1, "Bonjour Pro Campus, j'ai oublié mon code secret Œil de Parent. Code de mon téléphone : " + S.device)}</div>`);
   bindEyes();
   $("#fg-back").onclick = viewParentLogin;
   $("#fg-form").onsubmit = async (e) => {
