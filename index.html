@@ -945,7 +945,14 @@ body.landing-mode .shell{padding-top:0}
 /* ---------- Encadré « Comment payer ? » ---------- */
 .ld-pay{max-width:34rem;margin:1.6rem auto 0;color:var(--ink)}
 .ld-pay .pay-box{margin-top:0}
-.wa-row{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.6rem}
+html.tv{font-size:112%}
+html.tv .ld-h1{font-size:2.6rem;max-width:22ch}
+html.tv :focus{outline:4px solid #F5B12E!important;outline-offset:3px;box-shadow:0 0 0 9px rgba(245,177,46,.35)!important;position:relative;z-index:2}
+html.tv .btn:focus,html.tv .opt:focus,html.tv .subj-card:focus,html.tv .gap-card:focus,html.tv .ld-btn:focus{transform:scale(1.04)}
+html.tv #install-card,html.tv .cg-card,html.tv [data-share],html.tv .share-btn,html.tv .ld-share,html.tv .mic-btn,html.tv #copy-dev{display:none!important}
+html.tv .wa-tv{box-shadow:none;cursor:default}
+html.tv body{cursor:none}
+display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:.6rem}
 .wa-btn{display:inline-flex;align-items:center;gap:.5rem;background:#25D366;color:#fff;text-decoration:none;border-radius:99px;padding:.45rem .95rem .45rem .55rem;font-weight:800;font-size:.98rem;line-height:1.1;box-shadow:0 4px 0 #1A9E4B,0 10px 18px -10px rgba(18,140,70,.8);white-space:nowrap;transition:transform .1s}
 .wa-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #1A9E4B}
 .wa-btn span{display:flex;flex-direction:column;text-align:left}
@@ -1041,6 +1048,65 @@ document.getElementById("app-icon").src = ICON_192;
     history.replaceState(null, "", location.pathname + location.search + (m[2] ? decodeURIComponent(m[2]) : ""));
   } catch (e) {}
 })();
+/* ============ Mode télévision (Android TV, télécommande) ============
+   Actif dans l'application Android TV (OeilDeParentTV dans l'agent), sur un navigateur de télé, ou avec ?tv=1 pour tester.
+   Flèches = se déplacer, OK = toucher, Retour = page précédente. */
+const IS_TV = /OeilDeParentTV|Android TV|GoogleTV|AFT[A-Z]|BRAVIA|SMART-TV|SmartTV/i.test(navigator.userAgent) || /[?&]tv=1/.test(location.search) || !!window.AndroidTTS;
+if (IS_TV) document.documentElement.classList.add("tv");
+const TV_SEL = 'a[href],button:not([disabled]),input:not([type=hidden]):not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"]),[data-go]';
+function tvFocusables() {
+  const box = document.querySelector(".share-sheet, .cg-wait, .modal, [role=dialog]:not([hidden])") || document;
+  return [...box.querySelectorAll(TV_SEL)].filter((e) => { const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) return false;
+    const st = getComputedStyle(e); return st.visibility !== "hidden" && st.display !== "none" && !e.closest("[hidden]") && st.pointerEvents !== "none"; });
+}
+function tvFocus(el) { if (!el) return; el.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: "center", behavior: "smooth" }); }
+function tvMove(dir) {
+  const els = tvFocusables(); if (!els.length) return;
+  const cur = document.activeElement;
+  if (!cur || !els.includes(cur)) { tvFocus(els.find((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }) || els[0]); return; }
+  const c = cur.getBoundingClientRect(), cx = c.left + c.width / 2, cy = c.top + c.height / 2;
+  let best = null, bs = Infinity;
+  for (const e of els) {
+    if (e === cur) continue;
+    const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, dx = x - cx, dy = y - cy;
+    let main, cross;
+    if (dir === "down") { if (dy < 8 || r.top < c.top + 4) continue; main = dy; cross = Math.abs(dx); }
+    else if (dir === "up") { if (dy > -8 || r.bottom > c.bottom - 4) continue; main = -dy; cross = Math.abs(dx); }
+    else if (dir === "right") { if (dx < 8 || r.left < c.left + 4) continue; main = dx; cross = Math.abs(dy) * 2; }
+    else { if (dx > -8 || r.right > c.right - 4) continue; main = -dx; cross = Math.abs(dy) * 2; }
+    let score = main + cross * 1.6;
+    const vo = r.bottom > c.top + 2 && r.top < c.bottom - 2, ho = r.right > c.left + 2 && r.left < c.right - 2;
+    if ((dir === "left" || dir === "right") && !vo) continue;   // rester sur la même ligne
+    if ((dir === "up" || dir === "down") && ho) score -= Math.min(main, 40);
+    if (e.closest("nav") && !cur.closest("nav")) score += 3000;   // la barre du bas en dernier recours
+    if (score < bs) { bs = score; best = e; }
+  }
+  if (best) tvFocus(best); else if (dir === "down" || dir === "up") window.scrollBy({ top: dir === "down" ? 320 : -320, behavior: "smooth" });
+}
+function tvBack() {
+  const sh = document.querySelector(".share-sheet"); if (sh) { sh.remove(); return; }
+  if (location.hash && !/^#\/?(matieres|bienvenue|accueil)?$/.test(location.hash)) history.back();
+}
+window.tvBack = tvBack;
+if (IS_TV) {
+  document.addEventListener("keydown", (e) => {
+    const k = e.key, t = e.target, typing = t && (t.tagName === "TEXTAREA" || (t.tagName === "INPUT" && !/^(checkbox|radio|button|submit)$/.test(t.type)));
+    const dirs = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+    if (dirs[k]) {
+      if (typing && (k === "ArrowLeft" || k === "ArrowRight")) return;
+      if (t && t.tagName === "SELECT") return;
+      e.preventDefault(); tvMove(dirs[k]); return;
+    }
+    if (k === "Escape" || k === "GoBack" || k === "BrowserBack" || e.keyCode === 4 || e.keyCode === 461) { if (typing) { t.blur(); } else { e.preventDefault(); tvBack(); } return; }
+    if ((k === "Enter" || k === " " || e.keyCode === 23) && t && t !== document.body && !typing && t.tagName !== "BUTTON" && t.tagName !== "A" && t.tagName !== "SELECT") { e.preventDefault(); t.click(); }
+  }, true);
+  // après chaque changement d'écran : sélectionner le premier élément utile
+  new MutationObserver(() => { clearTimeout(window.__tvT); window.__tvT = setTimeout(() => {
+    const a = document.activeElement; if (a && a !== document.body && document.contains(a) && tvFocusables().includes(a)) return;
+    const els = tvFocusables(); const vis = els.filter((e) => { const r = e.getBoundingClientRect(); return r.top >= 60 && r.bottom <= innerHeight; });
+    tvFocus(vis.find((e) => e.matches(".btn-primary, .opt, .subj-card, .ld-btn, [data-have]")) || vis[0] || els[0]);
+  }, 120); }).observe(document.getElementById("app") || document.body, { childList: true, subtree: false });
+}
 /* ============ Utilitaires ============ */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -2277,7 +2343,7 @@ function viewLesson(l, tab) {
   mount(lessonHero(l, tab) + body, "lessons");
   bindGo();
   const kp = $("#kab-play");
-  if (kp) kp.onclick = () => speechSynthesis && speechSynthesis.speaking ? stopSpeech() : speak(lessonSpeech(l));
+  if (kp) kp.onclick = () => (window.AndroidTTS ? AndroidTTS.isSpeaking() : (window.speechSynthesis && speechSynthesis.speaking)) ? stopSpeech() : speak(lessonSpeech(l));
 }
 const modeBtn = (h, bg, fg, ic, t, s) => `<button class="mode" data-go="${h}"><span class="mi" style="background:${bg};color:${fg}">${ic}</span><span><b>${t}</b><span>${s}</span></span></button>`;
 const KABORE_FACE = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 18c0-8 5-13 12-13s12 5 12 13c0 2-.4 3-1 4H9c-.6-1-1-2-1-4z" fill="#1C2675"/><circle cx="20" cy="22" r="10" fill="#8A5634"/><circle cx="16.5" cy="21" r="1.3" fill="#1B1E3C"/><circle cx="23.5" cy="21" r="1.3" fill="#1B1E3C"/><path d="M16.5 25.5q3.5 2.5 7 0" stroke="#1B1E3C" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M7 14q13-9 26 0l-2 3q-11-6-22 0z" fill="#E2553D"/></svg>`;
@@ -2285,6 +2351,13 @@ const KABORE_FACE = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 18c
 const SAY_UNITS = [[/°C/g, " degrés Celsius"], [/km²/g, " kilomètres carrés"], [/hm²/g, " hectomètres carrés"], [/dam²/g, " décamètres carrés"], [/dm²/g, " décimètres carrés"], [/cm²/g, " centimètres carrés"], [/mm²/g, " millimètres carrés"], [/m²/g, " mètres carrés"], [/dm³/g, " décimètres cubes"], [/cm³/g, " centimètres cubes"], [/mm³/g, " millimètres cubes"], [/m³/g, " mètres cubes"], [/π/g, " pi "], [/×/g, " fois "], [/÷/g, " divisé par "], [/km\/h/g, " kilomètres à l'heure"], [/\s?%/g, " pour cent"], [/(\d)[\s\u00a0]F\b/g, "$1 francs"], [/ − /g, " moins "], [/ \+ /g, " plus "]];
 function lessonSpeech(l) { let t = "Bonjour. Nous allons voir ensemble aujourd'hui : " + l.title.replace(/\s*:\s*/g, ", ") + ". " + (l.speech || l.summary); SAY_UNITS.forEach(([r, w]) => { t = t.replace(r, w); }); return t; }
 function speak(text, rate) {
+  if (window.AndroidTTS) {   // application Android TV : voix du système Android
+    stopSpeech(); const kb = $("#kab"), pb = $("#kab-play");
+    window.__ttsStart = () => { const k2 = $("#kab"), p2 = $("#kab-play"); k2 && k2.classList.add("talking"); if (p2) { p2.innerHTML = ICON.stop; p2.setAttribute("aria-label", "Arrêter"); } };
+    window.__ttsEnd = () => { const k2 = $("#kab"), p2 = $("#kab-play"); k2 && k2.classList.remove("talking"); if (p2) { p2.innerHTML = ICON.play; p2.setAttribute("aria-label", "Écouter Madame Kaboré"); } };
+    try { if (!AndroidTTS.speak(String(text), rate || 0.95)) toast("Installez une voix française dans les réglages de la télévision (Synthèse vocale)."); } catch (e) { toast("La voix n'est pas disponible sur cet appareil."); }
+    return;
+  }
   if (!("speechSynthesis" in window)) return toast("La voix n'est pas disponible sur cet appareil.");
   stopSpeech();
   const u = new SpeechSynthesisUtterance(text); u.lang = "fr-FR"; u.rate = rate || 0.95;
@@ -2294,7 +2367,7 @@ function speak(text, rate) {
   u.onend = u.onerror = () => { kb && kb.classList.remove("talking"); if (pb) { pb.innerHTML = ICON.play; pb.setAttribute("aria-label", "Écouter Madame Kaboré"); } };
   speechSynthesis.speak(u);
 }
-function stopSpeech() { try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} const kb = $("#kab"); if (kb) kb.classList.remove("talking"); }
+function stopSpeech() { try { if (window.AndroidTTS) { AndroidTTS.stop(); if (window.__ttsEnd) window.__ttsEnd(); } else if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {} const kb = $("#kab"); if (kb) kb.classList.remove("talking"); }
 
 /* ============ Cartes mémoire ============ */
 function viewCards(l, mode) {
@@ -2993,7 +3066,7 @@ const PAY_BOX = (accueil) => `<div class="pay-box"><b class="pay-t">Comment paye
 const waLink = (i, msg) => "https://wa.me/" + PC_WA[i].num + (msg ? "?text=" + encodeURIComponent(msg) : "");
 /* Bouton WhatsApp vert : un toucher ouvre la conversation avec Pro Campus, message déjà écrit. */
 const WA_ICO = `<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.9 3 3 6.6 3 11c0 2.4 1.1 4.5 3 6l-.9 3.6 3.8-2c1 .3 2 .4 3.1.4 5.1 0 9-3.6 9-8s-3.9-8-9-8z"/><circle cx="8.2" cy="11" r="1.3" fill="#25D366"/><circle cx="12" cy="11" r="1.3" fill="#25D366"/><circle cx="15.8" cy="11" r="1.3" fill="#25D366"/></svg>`;
-const waBtn = (i, msg, extra = "") => `<a class="wa-btn" href="${waLink(i, msg)}" target="_blank" rel="noopener" ${extra} aria-label="Écrire à Pro Campus sur WhatsApp au ${PC_WA[i].txt}">${WA_ICO}<span><small>WhatsApp</small>${PC_WA[i].txt}</span></a>`;
+const waBtn = (i, msg, extra = "") => IS_TV ? `<span class="wa-btn wa-tv" ${extra}>${WA_ICO}<span><small>WhatsApp</small>${PC_WA[i].txt}</span></span>` : `<a class="wa-btn" href="${waLink(i, msg)}" target="_blank" rel="noopener" ${extra} aria-label="Écrire à Pro Campus sur WhatsApp au ${PC_WA[i].txt}">${WA_ICO}<span><small>WhatsApp</small>${PC_WA[i].txt}</span></a>`;
 const WA_INFO = "Bonjour Pro Campus, je souhaite des informations sur Œil de Parent.";
 /* Partager l'application : menu de partage du téléphone, sinon WhatsApp, Facebook ou copie du lien. */
 const APP_URL = "https://oeildeparent.github.io/";
@@ -3089,13 +3162,18 @@ function viewActivate(subjId, canBack = false) {
       <div class="wa-row">${waBtn(0, "", 'id="wa"')}${waBtn(1, "", 'id="wa2"')}</div></div>
     <form id="act-form" novalidate>
       <label class="field"><span>Code d'activation reçu</span><textarea id="act-code" rows="3" class="code-input" autocomplete="off" spellcheck="false" placeholder="Collez ici le code envoyé par Pro Campus">${esc(prefill)}</textarea></label>
+      ${IS_TV ? `<label class="btn btn-soft btn-block tv-file" tabindex="0" style="margin-top:.7rem">Lire le code depuis la clé USB (fichier .txt)<input type="file" id="act-file" accept=".txt,text/plain" hidden></label>
+      <p class="tiny" style="margin-top:.5rem">Astuce : mettez le code reçu par WhatsApp dans un fichier texte sur une clé USB, branchez-la à la télévision, puis touchez ce bouton.</p>` : ""}
       <p class="form-err" id="form-err" role="alert" tabindex="-1" hidden></p>
       <button class="btn btn-primary btn-block" style="margin-top:1.2rem">Activer l'application</button>
     </form>
-    <p class="tiny" style="margin-top:1.2rem">Une copie de l'application ne fonctionne pas sur un autre téléphone : chaque téléphone a son propre code.</p>`);
+    <p class="tiny" style="margin-top:1.2rem">Une copie de l'application ne fonctionne pas sur un autre ${IS_TV ? "appareil : chaque télévision" : "téléphone : chaque téléphone"} a son propre code.</p>`);
   bindGo(); bindInstall();
   const msg = `Bonjour Pro Campus, je souhaite activer Œil de Parent (toutes les matières ${lvWanted ? lvDu(lvWanted) : "…"}). J'ai payé ${PRIX_CLASSE} par Orange Money / Moov Money (capture jointe). Code de mon téléphone : ${S.device}`;
   $("#wa").href = waLink(0, msg); $("#wa2").href = waLink(1, msg);
+  if ($("#act-file")) { const lab = $(".tv-file"); lab.onclick = (e) => { if (e.target === lab) $("#act-file").click(); };
+    $("#act-file").onchange = async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const t = (await f.text()).replace(/\s+/g, " ").trim();
+      const m = t.match(/[A-Za-z0-9_-]{60,}/); $("#act-code").value = m ? m[0] : t; toast(m ? "Code lu sur la clé USB." : "Aucun code trouvé dans ce fichier."); }; }
   $("#copy-dev").onclick = async () => { try { await navigator.clipboard.writeText(S.device); toast("Code copié"); } catch (e) { toast("Recopiez le code à la main : " + S.device); } };
   $("#act-form").onsubmit = async (e) => {
     e.preventDefault();
