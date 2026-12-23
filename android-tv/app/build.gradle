@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+def run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+def ksFile = file("release.jks")
+
+android {
+    namespace 'bf.procampus.oeildeparent'
+    compileSdk 34
+    defaultConfig {
+        applicationId "bf.procampus.oeildeparent.tv"
+        minSdk 21
+        // 29 : permet de lire le code d'activation sur une clé USB (stockage partagé) ; installation directe, hors Play Store
+        targetSdk 29
+        versionCode run
+        versionName "1." + run
+    }
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword System.getenv("KS_PASS")
+                keyAlias "oeildeparent"
+                keyPassword System.getenv("KS_PASS")
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; abortOnError false }
+    aaptOptions { ignoreAssetsPattern "!.svn:!.git:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~" }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}

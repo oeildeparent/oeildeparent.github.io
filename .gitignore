@@ -1,0 +1,5 @@
+android-tv/.gradle/
+android-tv/build/
+android-tv/app/build/
+android-tv/app/release.jks
+android-tv/app/src/main/assets/www/

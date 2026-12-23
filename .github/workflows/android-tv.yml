@@ -1,0 +1,55 @@
+# Fabrique l'application Œil de Parent pour Android TV (fichier APK) à chaque mise à jour,
+# et la publie dans la page « Releases » du dépôt (étiquette « tv »).
+name: Application Android TV
+
+on:
+  push:
+    branches: [main]
+    paths: ["index.html", "matieres/**", "android-tv/**", ".github/workflows/android-tv.yml", "*.png", "en-ligne.js"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Copier l'application web dans l'APK
+        run: |
+          W=android-tv/app/src/main/assets/www
+          mkdir -p $W
+          cp -r index.html matieres en-ligne.js manifest.webmanifest apercu.jpg icon-192.png icon-512.png apple-touch-icon.png favicon-48.png $W/
+
+      - name: Clé de signature
+        env:
+          KS_B64: ${{ secrets.TV_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS_B64" ]; then echo "$KS_B64" | base64 -d > android-tv/app/release.jks; echo "Signature Pro Campus"; else echo "::warning::Secret TV_KEYSTORE_B64 absent : signature de test"; fi
+
+      - name: Compiler l'APK
+        env:
+          KS_PASS: ${{ secrets.TV_KEYSTORE_PASS }}
+        working-directory: android-tv
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Publier dans les Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android-tv/app/build/outputs/apk/release/app-release.apk OeilDeParent-TV.apk
+          SIG=$( [ -f android-tv/app/release.jks ] && echo "signée Pro Campus" || echo "signature de test" )
+          gh release delete tv --yes --cleanup-tag || true
+          gh release create tv OeilDeParent-TV.apk --title "Œil de Parent pour Android TV" --latest=false \
+            --notes "Version 1.${GITHUB_RUN_NUMBER} ($SIG). Copier OeilDeParent-TV.apk sur une clé USB, puis l'installer sur la télévision Android avec un gestionnaire de fichiers."

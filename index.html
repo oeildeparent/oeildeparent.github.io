@@ -3171,7 +3171,12 @@ function viewActivate(subjId, canBack = false) {
   bindGo(); bindInstall();
   const msg = `Bonjour Pro Campus, je souhaite activer Œil de Parent (toutes les matières ${lvWanted ? lvDu(lvWanted) : "…"}). J'ai payé ${PRIX_CLASSE} par Orange Money / Moov Money (capture jointe). Code de mon téléphone : ${S.device}`;
   $("#wa").href = waLink(0, msg); $("#wa2").href = waLink(1, msg);
-  if ($("#act-file")) { const lab = $(".tv-file"); lab.onclick = (e) => { if (e.target === lab) $("#act-file").click(); };
+  if ($("#act-file")) { const lab = $(".tv-file");
+    const fromApp = () => { const c = String(AndroidTTS.readUsbCode() || "");
+      if (c === "PERMISSION") { window.__usbPerm = (ok) => ok ? fromApp() : toast("Autorisez l'accès aux fichiers pour lire la clé USB."); return; }
+      if (c) { $("#act-code").value = c; toast("Code lu sur la clé USB."); } else toast("Aucun code trouvé. Vérifiez que la clé USB est branchée et contient le fichier .txt."); };
+    lab.onclick = (e) => { if (e.target !== lab) return; if (window.AndroidTTS && AndroidTTS.readUsbCode) { e.preventDefault(); fromApp(); } else $("#act-file").click(); };
+    lab.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); lab.click(); } };
     $("#act-file").onchange = async (e) => { const f = e.target.files && e.target.files[0]; if (!f) return; const t = (await f.text()).replace(/\s+/g, " ").trim();
       const m = t.match(/[A-Za-z0-9_-]{60,}/); $("#act-code").value = m ? m[0] : t; toast(m ? "Code lu sur la clé USB." : "Aucun code trouvé dans ce fichier."); }; }
   $("#copy-dev").onclick = async () => { try { await navigator.clipboard.writeText(S.device); toast("Code copié"); } catch (e) { toast("Recopiez le code à la main : " + S.device); } };
