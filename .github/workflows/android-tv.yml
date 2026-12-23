@@ -1,5 +1,5 @@
 # Fabrique l'application Œil de Parent pour Android TV (fichier APK) à chaque mise à jour,
-# et la publie dans la page « Releases » du dépôt (étiquette « tv »).
+# et la publie dans la page « Releases » du dépôt (étiquette « tv »). Signée avec la clé Pro Campus (secrets TV_KEYSTORE_*).
 name: Application Android TV
 
 on:
